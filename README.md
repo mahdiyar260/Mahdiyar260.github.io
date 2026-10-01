@@ -1,20 +1,8 @@
-# Mahdiyar260 Personal Resume Page
+# mahdiyar260.github.io
 
-Welcome! This is my personal online resume.
+Personal resume site of **Mahdiyar Afsari** — Python backend engineer.
 
-## Features
+Live: https://mahdiyar260.github.io
 
-- Animated profile section with picture and name
-- Typewriter-style greeting message
-- Accordion sections for:
-  - Personal Information
-  - Education
-  - Abilities
-  - Contact Information (Email, GitHub, Telegram, Eitaa, Phone)
-- Responsive design for different screen sizes
-
-## How to Run
-
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/Mahdiyar260/Mahdiyar260.github.io.git
+Plain HTML, CSS and a little JavaScript (no build step): light/dark theme, reveal-on-scroll,
+responsive down to small phones. Edit `index.html` and push to `main`; GitHub Pages publishes it.
