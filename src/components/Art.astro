@@ -1,0 +1,108 @@
+---
+// A small picture of each project's own world, drawn in its colours (viewBox 400 × 225).
+import type { Project } from '../data/site';
+interface Props { p: Project }
+const { p } = Astro.props;
+const { bg, ink, accent, soft } = p.theme;
+const id = p.slug;
+---
+<svg viewBox="0 0 400 225" direction="ltr" preserveAspectRatio="xMidYMid slice" class={`art-${p.art}`} aria-hidden="true">
+  {p.art === 'lens' && (
+    <g>
+      <defs>
+        <radialGradient id={`g-${id}`} cx="40%" cy="36%" r="70%"><stop offset="0" stop-color="#2f6f75" /><stop offset=".55" stop-color={soft} /><stop offset="1" stop-color="#020809" /></radialGradient>
+        <radialGradient id={`s-${id}`}><stop offset="0" stop-color="#ffb08f" /><stop offset=".35" stop-color={accent} /><stop offset="1" stop-color="#3a1408" stop-opacity="0" /></radialGradient>
+      </defs>
+      <g stroke={ink} stroke-opacity=".08">{Array.from({ length: 12 }, (_, i) => <line x1={i * 36} y1="0" x2={i * 36} y2="225" />)}{Array.from({ length: 7 }, (_, i) => <line x1="0" y1={i * 36} x2="400" y2={i * 36} />)}</g>
+      <circle cx="200" cy="112" r="98" fill="none" stroke={accent} stroke-opacity=".25" stroke-dasharray="2 8" />
+      <circle cx="200" cy="112" r="86" fill="#0d1516" stroke="#3b4d50" stroke-width="2" />
+      <g stroke={ink} stroke-opacity=".35">{Array.from({ length: 60 }, (_, i) => { const a = i * 6 * Math.PI / 180, r1 = i % 5 ? 80 : 74; return <line x1={200 + Math.sin(a) * r1} y1={112 - Math.cos(a) * r1} x2={200 + Math.sin(a) * 84} y2={112 - Math.cos(a) * 84} stroke={i % 5 ? ink : accent} />; })}</g>
+      <circle cx="200" cy="112" r="64" fill={`url(#g-${id})`} />
+      <circle cx="200" cy="112" r="38" fill={`url(#s-${id})`} />
+      <g class="iris" fill="#0a1112" opacity=".9">{Array.from({ length: 6 }, (_, i) => <path d="M200 112 L262 70 A64 64 0 0 1 264 112 Z" transform={`rotate(${i * 60} 200 112)`} opacity=".55" />)}</g>
+      <path d="M160 92 A46 46 0 0 1 186 70" stroke="#fff" stroke-opacity=".4" stroke-width="5" fill="none" stroke-linecap="round" />
+      <g font-family="JetBrains Mono, monospace" font-size="10" fill={ink} fill-opacity=".7">
+        <circle class="rec" cx="22" cy="22" r="4" fill={accent} /><text x="32" y="26">REC · CAM 01</text>
+        <text x="378" y="26" text-anchor="end">SCANNING</text>
+        <text x="22" y="208">FAVA SECURE VISION</text>
+      </g>
+      <g stroke={ink} stroke-opacity=".5" stroke-width="1.5" fill="none"><path d="M12 40V12h28M388 40V12h-28M12 185v28h28M388 185v28h-28" /></g>
+    </g>
+  )}
+
+  {p.art === 'curtain' && (
+    <g>
+      <defs>
+        <radialGradient id={`l-${id}`} cx="50%" cy="20%" r="80%"><stop offset="0" stop-color={accent} stop-opacity=".55" /><stop offset="1" stop-color={bg} stop-opacity="0" /></radialGradient>
+        <linearGradient id={`c-${id}`} x1="0" x2="1"><stop offset="0" stop-color="#2a1c52" /><stop offset=".5" stop-color="#4b3590" /><stop offset="1" stop-color="#22173f" /></linearGradient>
+      </defs>
+      <rect width="400" height="225" fill={`url(#l-${id})`} />
+      <path d="M166 225V120a34 34 0 0 1 68 0v105Z" fill={soft} />
+      <path d="M176 225V124a24 24 0 0 1 48 0v101Z" fill={accent} fill-opacity=".35" />
+      <g fill={ink} fill-opacity=".85"><circle cx="200" cy="150" r="6" /><path d="M192 160h16l4 40h-24Z" /></g>
+      <path d="M0 200 Q200 186 400 200 V225 H0Z" fill="#0b0817" />
+      <g class="cl">{Array.from({ length: 7 }, (_, i) => <path d={`M${-40 + i * 30} 0 h30 q${-6 + (i % 2) * 12} 110 ${i * 3} 225 h-30 q${4 - (i % 2) * 8} -110 0 -225Z`} fill={`url(#c-${id})`} stroke="#120c24" stroke-opacity=".6" />)}</g>
+      <g class="cr">{Array.from({ length: 7 }, (_, i) => <path d={`M${230 + i * 30} 0 h30 q${-6 + (i % 2) * 12} 110 ${-i * 3} 225 h-30 q${4 - (i % 2) * 8} -110 0 -225Z`} fill={`url(#c-${id})`} stroke="#120c24" stroke-opacity=".6" />)}</g>
+      <path d="M0 0h400v22c-40 10-80-6-100 6s-60-8-100 2-60-12-100-2-60-8-100 2Z" fill="#3a2a66" />
+    </g>
+  )}
+
+  {p.art === 'clapper' && (
+    <g>
+      <rect width="400" height="225" fill={soft} fill-opacity=".55" />
+      <g transform="translate(232 44)">
+        <rect width="112" height="160" rx="18" fill={ink} />
+        <rect x="8" y="8" width="96" height="144" rx="12" fill={accent} fill-opacity=".85" />
+        <path d="M44 62 L74 80 L44 98Z" fill="#fff" />
+        <rect x="20" y="126" width="72" height="4" rx="2" fill="#fff" fill-opacity=".5" /><rect x="20" y="126" width="30" height="4" rx="2" fill="#fff" />
+      </g>
+      <g transform="translate(56 92)">
+        <rect y="18" width="150" height="96" rx="10" fill={ink} />
+        <g fill={bg}>{Array.from({ length: 5 }, (_, i) => <path d={`M${8 + i * 30} 18 l14 0 l-10 18 l-14 0Z`} />)}</g>
+        <text x="75" y="84" text-anchor="middle" font-family="Vazirmatn Variable, sans-serif" font-weight="800" font-size="22" fill={bg}>aimprime</text>
+        <g class="stick"><rect x="0" y="0" width="150" height="16" rx="4" fill={ink} transform="translate(0 -2)" /><g fill={bg}>{Array.from({ length: 5 }, (_, i) => <path d={`M${12 + i * 30} -2 l14 0 l-10 16 l-14 0Z`} />)}</g></g>
+      </g>
+      <g fill={accent}><circle cx="38" cy="40" r="4" /><circle cx="370" cy="200" r="3" fill-opacity=".6" /><circle cx="210" cy="30" r="2.5" fill-opacity=".5" /></g>
+    </g>
+  )}
+
+  {p.art === 'shelves' && (
+    <g>
+      <g fill={ink} fill-opacity=".85">{[70, 132, 194].map((y) => <rect x="40" y={y} width="320" height="5" rx="2" />)}</g>
+      <g>
+        {[[52, 36, 48], [104, 26, 70], [134, 46, 40], [184, 30, 58], [218, 52, 44], [276, 34, 62], [314, 34, 36]].map(([x, w, h], i) => <rect x={x} y={70 - (h as number) * .62} width={w} height={(h as number) * .62} rx="4" fill={i % 3 ? soft : accent} stroke={ink} stroke-opacity=".15" />)}
+        {[[52, 50, 40], [108, 34, 52], [148, 44, 34], [198, 30, 50], [232, 40, 44], [288, 60, 36]].map(([x, w, h], i) => <rect x={x} y={132 - (h as number) * .62 * 1.1} width={w} height={(h as number) * .62 * 1.1} rx="4" fill={i % 2 ? soft : '#ffffff'} stroke={ink} stroke-opacity=".15" />)}
+        {[[60, 40, 50], [106, 56, 40], [168, 30, 56]].map(([x, w, h]) => <rect x={x} y={194 - (h as number) * .62 * 1.1} width={w} height={(h as number) * .62 * 1.1} rx="4" fill={soft} stroke={ink} stroke-opacity=".15" />)}
+        <g class="slide"><rect x="304" y="155" width="46" height="39" rx="4" fill={accent} /><path d="M316 170h22M316 178h14" stroke="#fff" stroke-width="3" stroke-linecap="round" /></g>
+      </g>
+      <g transform="translate(232 150)"><rect width="62" height="22" rx="11" fill="#e8573f" /><text x="31" y="15" text-anchor="middle" font-family="Vazirmatn Variable, sans-serif" font-size="11" font-weight="700" fill="#fff">۳ روز تا انقضا</text></g>
+      <text x="360" y="40" text-anchor="end" font-family="Vazirmatn Variable, sans-serif" font-size="13" font-weight="800" fill={ink}>موجودی: ۱۲۸</text>
+    </g>
+  )}
+
+  {p.art === 'curve' && (
+    <g>
+      <g stroke={ink} stroke-opacity=".08">{[50, 90, 130, 170].map((y) => <line x1="40" y1={y} x2="370" y2={y} />)}</g>
+      <path d="M40 50 C80 54 100 70 140 76 S190 82 220 86 L240 132 C270 138 320 142 370 148 V190 H40Z" fill={accent} fill-opacity=".12" />
+      <path class="line" d="M40 50 C80 54 100 70 140 76 S190 82 220 86 L240 132 C270 138 320 142 370 148" fill="none" stroke={accent} stroke-width="3.5" stroke-linecap="round" />
+      <path d="M40 60 C90 66 150 74 220 80 S320 88 370 92" fill="none" stroke={ink} stroke-opacity=".35" stroke-width="2" stroke-dasharray="5 6" />
+      <circle class="drop" cx="232" cy="110" r="6" fill={accent} />
+      <g font-family="JetBrains Mono, monospace" font-size="10" fill={ink} fill-opacity=".6"><text x="40" y="206">0:00</text><text x="232" y="206" text-anchor="middle">0:42</text><text x="370" y="206" text-anchor="end">1:30</text></g>
+      <g transform="translate(250 96)"><rect width="110" height="24" rx="6" fill={ink} /><text x="55" y="16" text-anchor="middle" font-family="Vazirmatn Variable, sans-serif" font-size="11" font-weight="700" fill={bg}>لحظه‌ی ریزش بیننده</text></g>
+      <g transform="translate(40 18)"><rect width="34" height="22" rx="6" fill={accent} /><path d="M13 6 L23 11 L13 16Z" fill="#fff" /></g>
+    </g>
+  )}
+
+  {p.art === 'dome' && (
+    <g>
+      <g fill={ink} fill-opacity=".5">{Array.from({ length: 26 }, (_, i) => <circle cx={(i * 97) % 400} cy={(i * 53) % 90 + 8} r={i % 4 ? 1 : 1.6} />)}</g>
+      <path d="M326 34a20 20 0 1 0 14 34 16 16 0 1 1-14-34Z" fill={accent} />
+      <path d="M120 225V150q80-90 160 0v75Z" fill={soft} />
+      <path d="M200 70v-14m-5 6h10" stroke={accent} stroke-width="3" />
+      <path d="M168 225v-46a32 32 0 0 1 64 0v46Z" fill={bg} />
+      <rect x="82" y="110" width="20" height="115" fill={soft} /><rect x="298" y="110" width="20" height="115" fill={soft} />
+      <path d="M78 110h28l-14-24Z M294 110h28l-14-24Z" fill={soft} />
+      <g class="lamp" fill={accent}><circle cx="92" cy="124" r="3" /><circle cx="308" cy="124" r="3" /><circle cx="200" cy="190" r="16" fill-opacity=".25" /><circle cx="200" cy="190" r="5" /></g>
+    </g>
+  )}
+</svg>
