@@ -32,15 +32,19 @@ const host = (u: string) => u.replace(/^https?:\/\//, '');
     <section class="hero" id="top">
       <div class="wrap hero__in">
         <div>
+          <p class="eyebrow rv">{SITE.title} · Python</p>
           <h1 class="rv">{SITE.name}</h1>
-          <p class="hero__title rv" style="--d:1">{SITE.title} <span>· دانشجوی مهندسی کامپیوتر دانشگاه تهران</span></p>
+          <p class="hero__title rv" style="--d:1">دانشجوی مهندسی کامپیوتر <span>· دانشگاه تهران</span></p>
           <p class="hero__lead rv" style="--d:2">{SITE.lead}</p>
           <div class="hero__cta rv" style="--d:3">
             <a class="btn btn--solid" href="#work">دیدن نمونه‌کارها</a>
             <a class="btn" href="#contact">بیا صحبت کنیم</a>
           </div>
         </div>
-        <div class="hero__photo rv" style="--d:2"><img src="/profile.jpg" alt={`عکس ${SITE.name}`} width="400" height="400" /></div>
+        <div class="hero__photo rv" style="--d:2">
+          <div class="hero__frame"><img src="/profile.jpg" alt={`عکس ${SITE.name}`} width="400" height="400" /></div>
+          <span class="hero__badge"><i></i>آماده‌ی پروژه‌ی جدید</span>
+        </div>
       </div>
     </section>
 
@@ -69,7 +73,7 @@ const host = (u: string) => u.replace(/^https?:\/\//, '');
       </div>
     </section>
 
-    <section class="sec" id="first-steps">
+    <section class="sec sec--tint" id="first-steps">
       <div class="wrap">
         <div class="sec__head rv">
           <h2>اولین گام‌ها</h2>
