@@ -35,6 +35,18 @@ export type Project = {
   status?: string;       // shown instead of the address when not live
   theme: { bg: string; ink: string; accent: string; soft: string };
   art: 'lens' | 'curtain' | 'clapper' | 'shelves' | 'curve' | 'dome';
+  cover?: string;        // real screenshot for the card (in /public)
+};
+
+/** A project's own page: its opening (recorded from the real site), what it does, and a gallery. */
+export type ProjectPage = {
+  intro?: { video: string; poster: string; skip: string };
+  headline: [string, string];          // two lines; the second is coloured
+  label: string;                       // small vertical English label next to headings
+  highlights: { t: string; d: string }[];
+  shots: { src: string; cap: string }[];
+  mobile: { src: string; cap: string }[];
+  facts: { k: string; v: string }[];
 };
 
 export const PROJECTS: Project[] = [
@@ -48,6 +60,7 @@ export const PROJECTS: Project[] = [
     url: 'https://favanashr.ir',
     theme: { bg: '#071a1c', ink: '#f4f7f6', accent: '#f2845c', soft: '#1b494e' },
     art: 'lens',
+    cover: '/projects/fava/cover.webp',
   },
   {
     slug: 'mohsen',
@@ -120,4 +133,41 @@ export const EDUCATION = {
 export const SKILLS = {
   core: ['Python', 'FastAPI', 'PostgreSQL', 'SQL', 'SQLAlchemy', 'Alembic', 'Redis', 'Docker', 'Git', 'HTML', 'CSS', 'JavaScript', 'C++'],
   used: ['Django', 'Next.js', 'React', 'TypeScript', 'Tailwind', 'Astro', 'Celery', 'Gemini API', 'OpenAI API', 'Google APIs', 'Cloudflare'],
+};
+
+export const PAGES: Record<string, ProjectPage> = {
+  fava: {
+    intro: { video: '/projects/fava/intro.mp4', poster: '/projects/fava/poster.webp', skip: 'رد کردن' },
+    headline: ['سایتی که مثل', 'دوربین نگاه می‌کند'],
+    label: 'CASE STUDY',
+    highlights: [
+      { t: 'ورودی به زبان خود کسب‌وکار', d: 'سایت با یک لنز دوربین باز می‌شود که اطراف را نگاه می‌کند، پلک می‌زند و به لوگوی فاوا تبدیل می‌شود. بازدیدکننده در همان چند ثانیه‌ی اول می‌فهمد این شرکت کارش امنیت و تصویر است.' },
+      { t: 'فارسی و عربی، خودکار', d: 'زبان سایت بر اساس دستگاه بازدیدکننده انتخاب می‌شود؛ مشتری عراقی سایت را مستقیم به عربی می‌بیند و هر وقت خواست با یک دکمه زبان را عوض می‌کند.' },
+      { t: 'نمونه‌کار واقعی، بدون کندی', d: 'ده‌ها عکس و ویدیوی اجرای پروژه در سایت هست، اما تا بازدیدکننده روی ویدیو نزند چیزی دانلود نمی‌شود؛ سایت روی اینترنت موبایل هم سریع باز می‌شود.' },
+      { t: 'دیده شدن در گوگل', d: 'دو نشانی جدا برای فارسی و عربی، نقشه‌ی سایت همراه با عکس‌ها و ویدیوها، و اطلاعات ساختاریافته‌ی کسب‌وکار محلی برای گوگل.' },
+      { t: 'به‌روزرسانی ساده', d: 'برای افزودن عکس یا ویدیوی جدید کافی است فایل در پوشه‌ی خودش گذاشته شود؛ کاور ویدیو، اندازه‌ی عکس‌ها و انتشار روی هاست خودکار انجام می‌شود.' },
+    ],
+    shots: [
+      { src: '/projects/fava/hero.webp', cap: 'صفحه‌ی اول، بعد از ورودی لنز' },
+      { src: '/projects/fava/services.webp', cap: 'خدمات تخصصی' },
+      { src: '/projects/fava/nexio.webp', cap: 'خانه‌ی هوشمند' },
+      { src: '/projects/fava/nexio2.webp', cap: 'ویدیوهای خانه‌ی هوشمند و دعوت به بازدید از شوروم' },
+      { src: '/projects/fava/projects.webp', cap: 'فهرست پروژه‌های اجراشده، دسته‌بندی‌شده' },
+      { src: '/projects/fava/brands.webp', cap: 'برندهایی که شرکت با آن‌ها کار می‌کند' },
+      { src: '/projects/fava/gallery.webp', cap: 'گالری تصاویر اجرای پروژه' },
+      { src: '/projects/fava/videos.webp', cap: 'ویدیوهای نمونه‌کار' },
+      { src: '/projects/fava/ar-services.webp', cap: 'نسخه‌ی عربی سایت، برای مشتری‌های عراقی' },
+    ],
+    mobile: [
+      { src: '/projects/fava/m-hero.webp', cap: 'صفحه‌ی اول' },
+      { src: '/projects/fava/m-services.webp', cap: 'خدمات' },
+      { src: '/projects/fava/m-gallery.webp', cap: 'پروژه‌ها و برندها' },
+    ],
+    facts: [
+      { k: 'نوع', v: 'سایت معرفی شرکت' },
+      { k: 'زبان‌ها', v: 'فارسی و عربی' },
+      { k: 'بخش‌ها', v: 'خدمات، خانه‌ی هوشمند، پروژه‌ها، برندها، گالری، ویدیو، ارتباط' },
+      { k: 'میزبانی', v: 'هاست معمولی، با انتشار خودکار' },
+    ],
+  },
 };

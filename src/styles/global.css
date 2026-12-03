@@ -92,7 +92,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   isolation: isolate; transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
 .card:hover { transform: translateY(-4px); box-shadow: 0 24px 60px -30px color-mix(in srgb, var(--acc-c) 70%, transparent); }
 .card__art { aspect-ratio: 16 / 9; position: relative; overflow: hidden; }
-.card__art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.card__art svg, .card__art img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.card__art img { object-fit: cover; object-position: top; transition: transform 1.2s var(--ease); }
+.card:hover .card__art img { transform: scale(1.04); }
 .card__body { padding: 20px 24px 22px; display: grid; gap: 6px; flex: 1; }
 .card__top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .card__kind { font-size: 13px; color: var(--acc-c); font-weight: 600; }

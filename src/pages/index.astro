@@ -57,7 +57,7 @@ const host = (u: string) => u.replace(/^https?:\/\//, '');
         <div class="projects">
           {PROJECTS.map((p, i) => (
             <a class="card rv" href={`/projects/${p.slug}/`} style={`--d:${i % 2};--bg-c:${p.theme.bg};--ink-c:${p.theme.ink};--acc-c:${p.theme.accent};--soft-c:${p.theme.soft}`}>
-              <div class="card__art"><Art p={p} /></div>
+              <div class="card__art">{p.cover ? <img src={p.cover} alt={`نمایی از ${p.name}`} width="800" height="500" loading="lazy" /> : <Art p={p} />}</div>
               <div class="card__body">
                 <div class="card__top">
                   <span class="card__kind">{p.kind}</span>
