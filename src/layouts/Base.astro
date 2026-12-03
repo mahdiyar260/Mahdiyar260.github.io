@@ -2,15 +2,18 @@
 import '@fontsource-variable/vazirmatn';
 import '@fontsource/jetbrains-mono/400.css';
 import '../styles/global.css';
-import { SITE } from '../data/site';
+import { content, href, type Lang } from '../data/i18n';
 
-interface Props { title?: string; description?: string; intro?: boolean; themeColor?: string }
+interface Props { title?: string; description?: string; intro?: boolean; themeColor?: string; lang?: Lang; alt?: string }
+const { lang = 'fa', alt } = Astro.props;
+const { t, SITE } = content(lang);
 const { title, description = SITE.description, intro = false, themeColor = '#ffffff' } = Astro.props;
+const other = t.switchTo;
 const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | ${SITE.title}`;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 ---
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang={lang} dir={t.dir}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -19,9 +22,12 @@ const canonical = new URL(Astro.url.pathname, SITE.url).href;
   <meta name="author" content={SITE.nameEn} />
   <meta name="theme-color" content={themeColor} />
   <link rel="canonical" href={canonical} />
+  {alt && <link rel="alternate" hreflang={lang} href={canonical} />}
+  {alt && <link rel="alternate" hreflang={other} href={new URL(alt, SITE.url).href} />}
+  {alt && <link rel="alternate" hreflang="x-default" href={new URL(lang === 'fa' ? Astro.url.pathname : alt, SITE.url).href} />}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta property="og:type" content="website" />
-  <meta property="og:locale" content="fa_IR" />
+  <meta property="og:locale" content={t.locale} />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
@@ -42,7 +48,7 @@ const canonical = new URL(Astro.url.pathname, SITE.url).href;
   <slot name="head" />
 </head>
 <body>
-  <a class="skip" href="#main">رفتن به محتوا</a>
+  <a class="skip" href="#main">{t.skip}</a>
   <slot />
 </body>
 </html>

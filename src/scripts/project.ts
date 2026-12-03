@@ -52,7 +52,8 @@ if (lb && shots.length) {
   document.getElementById('lb-p')!.addEventListener('click', () => show(i - 1));
   lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
   lb.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') show(i + 1);
-    if (e.key === 'ArrowRight') show(i - 1);
+    const fwd = document.dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
+    if (e.key === fwd) show(i + 1);
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') show(i - 1);
   });
 }
