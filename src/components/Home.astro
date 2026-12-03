@@ -41,11 +41,15 @@ const other = lang === 'fa' ? SITE.nameEn : 'مهدیار افسری';
   <main id="main">
     <section class="hero snap" id="top">
       <div class="hero__photo"><img src="/profile-cut.webp" alt={t.photo(SITE.name)} width="820" height="878" fetchpriority="high" /></div>
-      <h1>{SITE.name}</h1>
-      <p>{SITE.title}</p>
-      <p>{t.studyLine}</p>
-      <p class="hero__tag">{t.tag1}</p>
-      <p>{t.tag2}</p>
+      <div class="hero__name">
+        <h1>{SITE.name}</h1>
+        <p class="hero__role"><span>{SITE.title}</span></p>
+      </div>
+      <p class="hero__study">{t.studyLine}</p>
+      <div class="hero__tags">
+        <p class="hero__tag">{t.tag1}</p>
+        <p class="hero__tag2">{t.tag2.map((w) => <span>{w}</span>)}</p>
+      </div>
     </section>
 
     <section class="sec snap" id="work">
@@ -88,11 +92,12 @@ const other = lang === 'fa' ? SITE.nameEn : 'مهدیار افسری';
         <div class="edu">
           <div class="rv">
             <p class="mentor">{t.mentor}</p>
-            <p class="mentor__n">{EDUCATION.mentorship.title} · <span class="ltr">{EDUCATION.mentorship.note}</span></p>
+            <p class="mentor__n">{EDUCATION.mentorship.title}</p>
+            <p class="mentor__n"><span class="ltr">{EDUCATION.mentorship.note}</span></p>
             {cats.map((c) => (
               <div class="cat">
                 <h3>{t.cats[c]}</h3>
-                <ul class="rows">{EDUCATION.courses.filter((x) => x.cat === c).map((x) => <li><b dir="auto">{x.topic}</b><span>{x.teachers}</span></li>)}</ul>
+                <ul class="rows">{EDUCATION.courses.filter((x) => x.cat === c).map((x) => <li><b dir="auto">{x.topic}</b><span>{x.teachers.split(lang === 'fa' ? '، ' : ', ').map((n) => <i>{n}</i>)}</span></li>)}</ul>
               </div>
             ))}
           </div>
@@ -112,7 +117,7 @@ const other = lang === 'fa' ? SITE.nameEn : 'مهدیار افسری';
         <div class="contact">
           {contacts.map((c, i) => (
             <a class="ct rv" style={`--d:${i % 4}`} href={c.href} aria-label={c.label} title={c.label} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
-              <Icon name={c.key} />
+              {c.key === 'eitaa' || c.key === 'bale' ? <span class="mk" style={`--m:url(/projects/logos/${c.key}-mask.png)`}></span> : <Icon name={c.key} />}
             </a>
           ))}
         </div>

@@ -12,7 +12,7 @@ const UI = {
   fa: {
     dir: 'rtl', locale: 'fa_IR', switchTo: 'en' as Lang, switchLabel: 'EN', switchAria: 'English version', switchTip: 'تغییر زبان به انگلیسی',
     skip: 'رفتن به محتوا', sections: 'بخش‌ها', work: 'نمونه‌کارها', about: 'دوره‌ها و مهارت‌ها', contact: 'ارتباط',
-    studyLine: 'دانشجوی مهندسی کامپیوتر دانشگاه تهران', tag1: 'طراحی و اجرای انواع سایت', tag2: 'کارآمد - زیبا - ایمن',
+    studyLine: 'دانشجوی مهندسی کامپیوتر دانشگاه تهران', tag1: 'طراحی و اجرای انواع سایت', tag2: ['کارآمد', 'زیبا', 'ایمن'],
     contactTitle: 'راه‌های ارتباطی', mentor: 'منتورینگ باسلام', more: 'مشاهده‌ی بیشتر',
     blurb: { fava: 'سایت شرکت نصب شبکه و دوربین مداربسته، با ورودی که از لنز دوربین شروع می‌شود.', mohsen: 'نمایش و رزرو آنلاین بلیت برای یک گروه فرهنگی هنری، با پنل مدیریت کامل.', aimprime: 'از روی سایت یک برند، تبلیغ ویدیویی ۱۵ ثانیه‌ای می‌سازد.', kalano: 'انبارداری چندشرکتی با هشدار انقضا و دسترسی جدا برای هر کارمند.', viralizer: 'عنوان و تصویر ویدیو را می‌سازد، منتشر می‌کند و نتیجه را تحلیل می‌کند.', rowzeh: 'سایتی برای معرفی و برگزاری مجالس آنلاین.' } as Record<string, string>,
     stepText: ['رزرو بلیت نمایش با کد پیامکی و ظرفیت مشخص برای هر روز.', 'مدیریت پروژه‌ها، وظایف و سطح دسترسی اعضای تیم.', 'بررسی خودکار تصویر و صدای ویدیو، در چند ثانیه.'],
@@ -45,7 +45,7 @@ const UI = {
   en: {
     dir: 'ltr', locale: 'en_US', switchTo: 'fa' as Lang, switchLabel: 'فا', switchAria: 'نسخه‌ی فارسی', switchTip: 'Switch language to Persian',
     skip: 'Skip to content', sections: 'Sections', work: 'Work', about: 'Courses & skills', contact: 'Contact',
-    studyLine: 'Computer Engineering student, University of Tehran', tag1: 'Design and development of all kinds of websites', tag2: 'Functional - Beautiful - Secure',
+    studyLine: 'Computer Engineering student, University of Tehran', tag1: 'Website design & development', tag2: ['Functional', 'Beautiful', 'Secure'],
     contactTitle: 'Get in touch', mentor: 'Basalam mentoring', more: 'View more',
     blurb: { fava: 'The website of a network and CCTV installer, with an opening that starts from a camera lens.', mohsen: 'Shows and online ticket booking for a cultural group, with a full admin panel.', aimprime: 'Turns a brand’s website into a 15-second video ad.', kalano: 'Inventory for many companies, with expiry alerts and separate access for each employee.', viralizer: 'Makes titles and thumbnails, publishes the video and analyses the result.', rowzeh: 'A website to introduce and organise online gatherings.' } as Record<string, string>,
     stepText: ['Ticket booking with SMS codes and a set capacity for each day.', 'Projects, tasks and the access level of each team member.', 'Automatic checking of a video’s picture and sound, in seconds.'],
