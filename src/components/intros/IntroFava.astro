@@ -1,0 +1,57 @@
+---
+// FAVA's opening, as the real site plays it: a camera lens looks around, blinks and becomes the logo.
+---
+<div id="bg" aria-hidden="true"><div class="bg-grid"></div><div class="bg-radar"></div></div>
+<svg id="stage" viewBox="-420 -420 840 840" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <defs>
+    <radialGradient id="gGlass" cx="38%" cy="34%" r="75%"><stop offset="0" stop-color="#2f6f75" /><stop offset=".35" stop-color="#0f3236" /><stop offset=".8" stop-color="#03100f" /><stop offset="1" stop-color="#000" /></radialGradient>
+    <radialGradient id="gSensor"><stop offset="0" stop-color="#ffb08f" /><stop offset=".25" stop-color="#f2845c" /><stop offset=".6" stop-color="#5a1f10" /><stop offset="1" stop-color="#050505" /></radialGradient>
+    <linearGradient id="gBarrel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3a3c" /><stop offset=".5" stop-color="#0d1516" /><stop offset="1" stop-color="#1e2a2b" /></linearGradient>
+    <linearGradient id="gBlade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#263436" /><stop offset="1" stop-color="#0a1112" /></linearGradient>
+    <clipPath id="cIris"><circle r="176" /></clipPath>
+    <path id="pText" d="M 0,-268 a 268,268 0 1,1 -0.1,0" />
+  </defs>
+  <g id="lens">
+    <circle r="330" fill="none" stroke="rgba(242,132,92,.18)" stroke-dasharray="2 10" />
+    <circle r="300" fill="url(#gBarrel)" stroke="#3b4d50" stroke-width="2" />
+    <g id="ticks"></g>
+    <g id="ringText"><text font-size="15" letter-spacing="6" fill="rgba(255,255,255,.45)" class="mono"><textPath href="#pText">FAVA SECURE VISION · 24/7 MONITORING · NETWORK · CCTV · ACCESS CONTROL ·</textPath></text></g>
+    <circle r="236" fill="#050a0b" stroke="#2a3a3c" stroke-width="6" />
+    <circle r="214" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="2" />
+    <g id="eye">
+      <circle r="200" fill="url(#gGlass)" />
+      <circle id="sensor" r="120" fill="url(#gSensor)" opacity=".9" />
+      <g clip-path="url(#cIris)"><g id="iris"></g></g>
+      <circle r="176" fill="none" stroke="#000" stroke-width="6" />
+      <path d="M -140,-60 A 150,150 0 0 1 -40,-150" stroke="rgba(255,255,255,.35)" stroke-width="10" fill="none" stroke-linecap="round" />
+      <circle cx="-95" cy="-115" r="9" fill="rgba(255,255,255,.55)" />
+      <path d="M 120,40 A 130,130 0 0 1 60,120" stroke="rgba(242,132,92,.35)" stroke-width="5" fill="none" stroke-linecap="round" />
+    </g>
+  </g>
+  <rect id="flash" x="-5000" y="-5000" width="10000" height="10000" fill="#fff" opacity="0" />
+  <g id="logo">
+    <g id="waves"></g>
+    <g class="emit" transform="translate(0 -60)">
+      <path class="emit-w" d="M -70.71 -70.71 A 100 100 0 0 1 70.71 -70.71" />
+      <path class="emit-w" d="M -70.71 -70.71 A 100 100 0 0 1 70.71 -70.71" />
+    </g>
+    <path id="ringL" class="ring" d="M 0 170 A 150 150 0 0 1 -96.42 -94.91" />
+    <path id="ringR" class="ring" d="M 0 170 A 150 150 0 0 0 96.42 -94.91" />
+    <g id="barWrap"><rect id="bar" x="-25" y="-70" width="50" height="130" rx="25" /></g>
+    <path class="arc" d="M -28.28 -88.28 A 40 40 0 0 1 28.28 -88.28" />
+    <path class="arc" d="M -49.5 -109.5 A 70 70 0 0 1 49.5 -109.5" />
+    <path class="arc" d="M -70.71 -130.71 A 100 100 0 0 1 70.71 -130.71" />
+  </g>
+</svg>
+<div id="hud" aria-hidden="true">
+  <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+  <div class="hud-tl mono"><span class="rec"></span>REC · CAM 01</div>
+  <div class="hud-tr mono" id="clock">00:00:00</div>
+  <div class="hud-bl mono" id="status">INITIALIZING…</div>
+  <div class="hud-br mono">34.64°N · 50.88°E · QOM</div>
+  <div id="reticle"><span></span><b id="retLabel" class="mono">SCANNING</b></div>
+</div>
+<div id="wordmark" dir="ltr" aria-hidden="true">
+  <div class="wm-fava"><span>F</span><span>A</span><span>V</span><span>A</span></div>
+  <div class="wm-sub">NASHR NOVIN</div>
+</div>

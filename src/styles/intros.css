@@ -1,0 +1,92 @@
+/* The projects' own openings, played on their pages. Each kind is scoped to .po[data-kind]. */
+.po { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100svh; z-index: 100; overflow: hidden; display: none; place-items: center; }
+html.po-on .po { display: grid; animation: po-failsafe 0s linear 16s forwards; }
+html.po-on:not(.po-end) { overflow: hidden; }
+.po.done { visibility: hidden; pointer-events: none; animation: none; }
+@keyframes po-failsafe { to { visibility: hidden; pointer-events: none; } }
+.po__stage { position: absolute; inset: 0; display: grid; place-items: center; }
+.po__skip { position: absolute; z-index: 5; bottom: max(24px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); padding: 6px 18px; border-radius: 99px;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent); color: inherit; background: transparent; font-size: 13px; opacity: .75; }
+.po__skip:hover { opacity: 1; }
+
+/* ---------- Mohsen: the pen writes the mark, the curtain rises ---------- */
+.po[data-kind='mohsen'] { background: radial-gradient(ellipse at 50% 44%, rgb(36 72 140 / .35) 0%, transparent 55%), #090c15; color: #e8ecf7; }
+.mo-mark { display: flex; flex-direction: column; align-items: center; will-change: transform, opacity; }
+.mo-logo { width: min(46vw, 12.5rem); height: auto; overflow: visible; }
+.mo-strokes path { fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1;
+  animation-name: pen-write; animation-timing-function: cubic-bezier(.45, .05, .35, 1); animation-fill-mode: both; }
+@keyframes pen-write { from { stroke-dashoffset: 1; stroke-opacity: 0; } 2% { stroke-opacity: 1; } to { stroke-dashoffset: 0; stroke-opacity: 1; } }
+.mo-fill { opacity: 0; animation: mo-fill .25s ease forwards; }
+@keyframes mo-fill { to { opacity: 1; } }
+
+/* ---------- aimprime: the pen draws the mark, the name fades in ---------- */
+.po[data-kind='aimprime'] { background: #f6f1ea; color: #1f1a2e; }
+.po[data-kind='aimprime']::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 46%, color-mix(in oklab, #6d28d9 10%, transparent) 0%, transparent 45%); }
+.ai-mark { position: relative; display: flex; flex-direction: column; align-items: center; gap: 1.25rem; will-change: transform, opacity; }
+.ai-logo { width: min(30vw, 11rem); height: auto; overflow: visible; }
+@media (max-width: 640px) { .ai-logo { width: min(44vw, 11rem); } }
+.ai-stroke { fill: none; stroke-linecap: butt; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; animation-name: pen-write; animation-timing-function: cubic-bezier(.45, .05, .35, 1); animation-fill-mode: both; }
+.ai-word { font: 600 1.6rem/1.2 Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; letter-spacing: -.01em; opacity: 0; animation: ai-word .7s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes ai-word { from { opacity: 0; transform: translateY(8px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* ---------- Kalano: the box mark turns in, the name rises ---------- */
+.po[data-kind='kalano'] { background: oklch(.985 .003 240); color: oklch(.2 .02 260); }
+.ka-wrap { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.ka-icon { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 16px; color: #fff; background: oklch(.55 .18 260);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / .12), 0 4px 6px -4px rgb(0 0 0 / .12); animation: ka-icon .5s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes ka-icon { from { transform: scale(.7) rotate(-8deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.ka-name { font: 600 1.125rem/1.4 'Vazirmatn Variable', Vazirmatn, system-ui, sans-serif; letter-spacing: -.01em; animation: ka-name .4s ease .15s both; }
+@keyframes ka-name { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- FAVA: a lens looks around, blinks, becomes the logo ---------- */
+.po[data-kind='fava'] { --orange: #f2845c; --white: #f4f7f6; --ink: #041012; --mono: 'JetBrains Mono', ui-monospace, monospace; --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px);
+  background: #041012; color: var(--white); }
+.po[data-kind='fava'] .po__stage { display: block; }
+.po[data-kind='fava'] .mono { font-family: var(--mono); }
+.po[data-kind='fava'] #bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; background: radial-gradient(120% 80% at 50% 42%, #123a3e 0%, #0a2427 42%, var(--ink) 82%); }
+.po[data-kind='fava'] .bg-grid { position: absolute; left: -50%; right: -50%; top: 30%; bottom: -40%;
+  background-image: linear-gradient(rgba(242,132,92,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(242,132,92,.07) 1px, transparent 1px);
+  background-size: 56px 56px; transform: perspective(700px) rotateX(60deg); transform-origin: 50% 0;
+  -webkit-mask-image: linear-gradient(transparent, #000 30%, transparent 85%); mask-image: linear-gradient(transparent, #000 30%, transparent 85%); }
+.po[data-kind='fava'] .bg-radar { position: absolute; left: 50%; top: 45%; width: 160vmax; height: 160vmax; margin: -80vmax 0 0 -80vmax; border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(242,132,92,.14), transparent 16%, transparent); animation: fv-spin 7s linear infinite; transition: opacity 1s; }
+.po[data-kind='fava'] .ready .bg-radar { opacity: 0; animation-play-state: paused; }
+@keyframes fv-spin { to { transform: rotate(360deg); } }
+.po[data-kind='fava'] #stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.po[data-kind='fava'] #lens, .po[data-kind='fava'] #flash { opacity: 0; }
+.po[data-kind='fava'] #logo .ring { fill: none; stroke: var(--white); stroke-width: 34; stroke-linecap: round; opacity: 0; }
+.po[data-kind='fava'] #bar { fill: var(--orange); }
+.po[data-kind='fava'] #barWrap, .po[data-kind='fava'] #logo .arc { opacity: 0; }
+.po[data-kind='fava'] #logo .arc { fill: none; stroke: var(--orange); stroke-width: 22; stroke-linecap: round; }
+.po[data-kind='fava'] #waves circle { fill: none; stroke: var(--orange); }
+.po[data-kind='fava'] .emit-w { fill: none; stroke: var(--orange); stroke-width: 12; stroke-linecap: round; opacity: 0; }
+.po[data-kind='fava'] .ready .emit-w { animation: fv-emit 2.6s cubic-bezier(.2,.7,.3,1) infinite; }
+.po[data-kind='fava'] .ready .emit-w + .emit-w { animation-delay: 1.3s; }
+@keyframes fv-emit { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(2.3); opacity: 0; } }
+.po[data-kind='fava'] .ready #logo .arc { animation: fv-arcs 2.6s ease-in-out infinite; }
+.po[data-kind='fava'] .ready #logo .arc:nth-of-type(2) { animation-delay: .25s; }
+.po[data-kind='fava'] .ready #logo .arc:nth-of-type(3) { animation-delay: .5s; }
+@keyframes fv-arcs { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+.po[data-kind='fava'] #hud { position: absolute; inset: 0; pointer-events: none; font-size: 10px; letter-spacing: .12em; color: rgba(244,247,246,.72); opacity: 0; }
+.po[data-kind='fava'] #hud .c { position: absolute; width: 30px; height: 30px; border: 2px solid var(--orange); }
+.po[data-kind='fava'] #hud .tl { top: calc(14px + var(--safe-t)); left: 14px; border-width: 2px 0 0 2px; }
+.po[data-kind='fava'] #hud .tr { top: calc(14px + var(--safe-t)); right: 14px; border-width: 2px 2px 0 0; }
+.po[data-kind='fava'] #hud .bl { bottom: calc(14px + var(--safe-b)); left: 14px; border-width: 0 0 2px 2px; }
+.po[data-kind='fava'] #hud .br { bottom: calc(14px + var(--safe-b)); right: 14px; border-width: 0 2px 2px 0; }
+.po[data-kind='fava'] .hud-tl, .po[data-kind='fava'] .hud-tr, .po[data-kind='fava'] .hud-bl, .po[data-kind='fava'] .hud-br { position: absolute; direction: ltr; white-space: nowrap; }
+.po[data-kind='fava'] .hud-tl { top: calc(24px + var(--safe-t)); left: 54px; } .po[data-kind='fava'] .hud-tr { top: calc(24px + var(--safe-t)); right: 54px; }
+.po[data-kind='fava'] .hud-bl { bottom: calc(24px + var(--safe-b)); left: 54px; color: var(--orange); } .po[data-kind='fava'] .hud-br { bottom: calc(24px + var(--safe-b)); right: 54px; display: none; }
+@media (min-width: 760px) { .po[data-kind='fava'] .hud-br { display: block; } }
+.po[data-kind='fava'] .rec { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #ff4d3a; margin-right: 7px; animation: fv-blink 1s steps(2) infinite; }
+@keyframes fv-blink { 50% { opacity: 0; } }
+.po[data-kind='fava'] #reticle { position: absolute; left: 0; top: 0; width: 84px; height: 84px; margin: -42px 0 0 -42px; opacity: 0; will-change: transform; }
+.po[data-kind='fava'] #reticle span { position: absolute; inset: 0; border: 1.5px solid rgba(242,132,92,.9); border-radius: 50%; animation: fv-spin 4s linear infinite;
+  background: radial-gradient(circle, var(--orange) 0 2px, transparent 3px),
+    linear-gradient(var(--orange), var(--orange)) 50% 0 / 1.5px 12px no-repeat, linear-gradient(var(--orange), var(--orange)) 50% 100% / 1.5px 12px no-repeat,
+    linear-gradient(var(--orange), var(--orange)) 0 50% / 12px 1.5px no-repeat, linear-gradient(var(--orange), var(--orange)) 100% 50% / 12px 1.5px no-repeat; }
+.po[data-kind='fava'] #reticle b { position: absolute; top: 34px; left: 92px; color: var(--orange); font-weight: 400; font-size: 10px; white-space: nowrap; direction: ltr; }
+.po[data-kind='fava'] #wordmark { position: absolute; left: 50%; top: var(--wm, calc(50% + 24vmin)); text-align: center; pointer-events: none; transform: translateX(-50%); will-change: transform, opacity; }
+.po[data-kind='fava'] .wm-fava { font-weight: 900; font-size: clamp(30px, 8.5vw, 64px); letter-spacing: .4em; margin-left: .4em; line-height: 1; display: flex; justify-content: center; }
+.po[data-kind='fava'] .wm-fava span { opacity: 0; }
+.po[data-kind='fava'] .wm-sub { color: var(--orange); font-weight: 800; font-size: clamp(10px, 2.7vw, 18px); letter-spacing: .55em; margin: .8em 0 0 .55em; opacity: 0; }
+.po[data-kind='fava'] .po__skip { bottom: calc(40px + var(--safe-b)); }

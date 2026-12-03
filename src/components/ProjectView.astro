@@ -2,6 +2,11 @@
 // Each project presents itself: its real opening (recorded from the running site), then a page in its own look.
 import Base from '../layouts/Base.astro';
 import Art from './Art.astro';
+import IntroFava from './intros/IntroFava.astro';
+import IntroMohsen from './intros/IntroMohsen.astro';
+import IntroAimprime from './intros/IntroAimprime.astro';
+import IntroKalano from './intros/IntroKalano.astro';
+import '../styles/intros.css';
 import { content, href, type Lang } from '../data/i18n';
 
 const { lang, slug } = Astro.props as { lang: Lang; slug: string };
@@ -15,10 +20,19 @@ const vars = `--bg-c:${p.theme.bg};--ink-c:${p.theme.ink};--acc-c:${p.theme.acce
 ---
 <Base title={p.name} description={p.summary} themeColor={p.theme.bg} lang={lang} alt={href(t.switchTo, `/projects/${p.slug}/`)}>
   {pg?.intro && (
-    <div class="po" id="po" style={vars} aria-hidden="true">
-      <video id="po-v" src={pg.intro.video} poster={pg.intro.poster} muted playsinline autoplay preload="auto"></video>
-      <button class="po__skip" id="po-skip" type="button" aria-hidden="false">{pg.intro.skip}</button>
-    </div>
+    <>
+      <script is:inline slot="head">try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('po-on')}catch(e){}</script>
+      <div class="po" id="po" data-kind={pg.intro} aria-hidden="true">
+        <div class="po__stage" id="po-stage"></div>
+        <template id="po-tpl">
+          {pg.intro === 'fava' && <IntroFava />}
+          {pg.intro === 'mohsen' && <IntroMohsen />}
+          {pg.intro === 'aimprime' && <IntroAimprime />}
+          {pg.intro === 'kalano' && <IntroKalano />}
+        </template>
+        <button class="po__skip" id="po-skip" type="button">{t.skipIntro}</button>
+      </div>
+    </>
   )}
 
   <div class="pj" data-skin={p.slug} style={vars}>
@@ -49,7 +63,6 @@ const vars = `--bg-c:${p.theme.bg};--ink-c:${p.theme.ink};--acc-c:${p.theme.acce
               {p.url && <a class="pj__btn" href={p.url} target="_blank" rel="noopener">{t.live}</a>}
               {pg.intro && <button class="pj__btn pj__btn--ghost" id="replay" type="button">{t.replay}</button>}
             </div>
-            {pg.introNote && <p class="pj__note">{pg.introNote}</p>}
             <figure class="pj__lead shot" data-i="0">
               <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span class="ltr">{host ?? p.nameEn}</span></div>
               <img src={pg.shots[0].src} alt={pg.shots[0].cap} width="1280" height="800" />
@@ -129,15 +142,6 @@ const vars = `--bg-c:${p.theme.bg};--ink-c:${p.theme.ink};--acc-c:${p.theme.acce
 </Base>
 
 <style is:global>
-  /* ---------- the opening ---------- */
-  .po { position: fixed; inset: 0; z-index: 100; background: var(--bg-c); display: grid; place-items: center; transition: opacity .7s ease, visibility 0s .7s; }
-  .po video { width: 100%; height: 100%; object-fit: cover; }
-  .po.done { opacity: 0; visibility: hidden; }
-  .po__skip { position: absolute; bottom: max(24px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); padding: 6px 18px; border-radius: 99px;
-    border: 1px solid color-mix(in srgb, var(--ink-c) 25%, transparent); color: var(--ink-c); background: color-mix(in srgb, var(--bg-c) 60%, transparent); font-size: 13px; opacity: .8; }
-  .po__skip:hover { opacity: 1; }
-  html.no-po .po { display: none; }
-
   /* ---------- page in the project's look ---------- */
   .pj { position: relative; min-height: 100svh; background: var(--bg-c); color: var(--ink-c); overflow-x: clip; }
   .pj__bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; }

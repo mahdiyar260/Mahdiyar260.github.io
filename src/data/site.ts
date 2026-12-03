@@ -40,7 +40,7 @@ export type Project = {
 
 /** A project's own page: its opening (recorded from the real site), what it does, and a gallery. */
 export type ProjectPage = {
-  intro?: { video: string; poster: string; skip: string };
+  intro?: 'fava' | 'mohsen' | 'aimprime' | 'kalano';   // the project's own opening, played on its page
   headline: [string, string];          // two lines; the second is coloured
   label: string;                       // small vertical English label next to headings
   highlights: { t: string; d: string }[];
@@ -48,7 +48,6 @@ export type ProjectPage = {
   mobile: { src: string; cap: string }[];
   facts: { k: string; v: string }[];
   sample?: boolean;                    // the data in the pictures is made up
-  introNote?: string;                  // what the opening video shows, when it isn't an animation
 };
 
 export const PROJECTS: Project[] = [
@@ -143,7 +142,7 @@ export const SKILLS = {
 
 export const PAGES: Record<string, ProjectPage> = {
   fava: {
-    intro: { video: '/projects/fava/intro.mp4', poster: '/projects/fava/poster.webp', skip: 'رد کردن' },
+    intro: 'fava',
     headline: ['سایتی که مثل', 'دوربین نگاه می‌کند'],
     label: 'CASE STUDY',
     highlights: [
@@ -177,8 +176,7 @@ export const PAGES: Record<string, ProjectPage> = {
     ],
   },
   kalano: {
-    intro: { video: '/projects/kalano/intro.mp4', poster: '/projects/kalano/poster.webp', skip: 'رد کردن' },
-    introNote: 'ورودی همین صفحه، خود کالانوست: صفحه‌ی آغاز، ورود و رفتن به انبار.',
+    intro: 'kalano',
     headline: ['انبار شما،', 'همیشه زیر نظر'],
     label: 'CASE STUDY',
     highlights: [
@@ -212,7 +210,7 @@ export const PAGES: Record<string, ProjectPage> = {
     sample: true,
   },
   aimprime: {
-    intro: { video: '/projects/aimprime/intro.mp4', poster: '/projects/aimprime/poster.webp', skip: 'Skip' },
+    intro: 'aimprime',
     headline: ['از سایت برند،', 'تا ویدیوی تبلیغاتی'],
     label: 'CASE STUDY',
     highlights: [
@@ -245,7 +243,7 @@ export const PAGES: Record<string, ProjectPage> = {
     sample: true,
   },
   mohsen: {
-    intro: { video: '/projects/mohsen/intro.mp4', poster: '/projects/mohsen/poster.webp', skip: 'رد کردن' },
+    intro: 'mohsen',
     headline: ['از پرده‌ی اول،', 'تا آخرین صندلی'],
     label: 'CASE STUDY',
     highlights: [
@@ -282,8 +280,6 @@ export const PAGES: Record<string, ProjectPage> = {
     sample: true,
   },
   viralizer: {
-    intro: { video: '/projects/viralizer/intro.mp4', poster: '/projects/viralizer/poster.webp', skip: 'Skip' },
-    introNote: 'ورودی همین صفحه، خود پنل است: ورود، نمای کلی و گزارش یک ویدیو.',
     headline: ['ویدیو منتشر می‌شود،', 'سیستم حواسش هست'],
     label: 'CASE STUDY',
     highlights: [

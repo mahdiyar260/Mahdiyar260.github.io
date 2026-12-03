@@ -74,7 +74,6 @@ export const EDUCATION_EN = {
 /** Project pages: captions are in the same order as the pictures in site.ts. */
 export const PAGES_EN: Record<string, {
   headline: [string, string];
-  introNote?: string;
   highlights: { t: string; d: string }[];
   caps: string[];
   mobileCaps: string[];
@@ -110,7 +109,6 @@ export const PAGES_EN: Record<string, {
   },
   kalano: {
     headline: ['Your warehouse,', 'always in view'],
-    introNote: 'The opening on this page is Kalano itself: its start screen, signing in and going to the warehouse.',
     highlights: [
       { t: 'Many companies, one system', d: 'Each company signs in with its own code and its data is kept completely apart from the others, ready to sell as a monthly subscription.' },
       { t: 'Expiry and low-stock alerts', d: 'Items close to their expiry date or running low are flagged automatically, and the batch that expires first is used first.' },
@@ -194,7 +192,6 @@ export const PAGES_EN: Record<string, {
   },
   viralizer: {
     headline: ['The video goes live,', 'the system keeps watch'],
-    introNote: 'The opening on this page is the panel itself: signing in, the overview and one video’s report.',
     highlights: [
       { t: 'From a folder to YouTube', d: 'Put the video in Google Drive: the title, description, hashtags and several thumbnails are prepared, and once you approve it is published at the right time.' },
       { t: 'Thumbnails from real frames', d: 'Several options from the video’s best frames, with a headline in the channel’s font. You pick one.' },

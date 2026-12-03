@@ -1,37 +1,59 @@
-// Project page: plays the project's own opening once each time the page is opened, and the gallery lightbox.
+// Project page: plays the project's own opening each time the page is opened, and the gallery lightbox.
+import { run, EXIT, type Intro, type Kind } from './intros';
+
 const html = document.documentElement;
 const po = document.getElementById('po');
-const video = document.getElementById('po-v') as HTMLVideoElement | null;
+const stage = document.getElementById('po-stage');
+const tpl = document.getElementById('po-tpl') as HTMLTemplateElement | null;
+const EVENTS = ['keydown', 'wheel', 'touchmove'] as const;
+
+let current: Intro | null = null;
+let armed: number | undefined;
+let leaving = false;
 
 function endIntro() {
-  if (!po || po.classList.contains('done')) return;
-  po.classList.add('done');
-  video?.pause();
-  ['keydown', 'wheel', 'touchmove'].forEach((e) => removeEventListener(e, endIntro));
-}
-
-function playIntro() {
-  if (!po || !video) return;
-  po.classList.remove('done');
-  video.currentTime = 0;
-  video.play().catch(endIntro);
-  setTimeout(() => ['keydown', 'wheel', 'touchmove'].forEach((e) => addEventListener(e, endIntro, { passive: true })), 400);
-}
-
-if (po && video) {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) { po.classList.add('done'); }
-  else {
-    video.addEventListener('ended', endIntro);
-    video.addEventListener('error', endIntro);
-    po.addEventListener('click', endIntro);
-    // if autoplay is blocked, don't hold the page hostage
-    video.play().catch(endIntro);
-    setTimeout(() => ['keydown', 'wheel', 'touchmove'].forEach((e) => addEventListener(e, endIntro, { passive: true })), 400);
+  if (!po || leaving || po.classList.contains('done')) return;
+  leaving = true;
+  current?.stop();
+  clearTimeout(armed);
+  EVENTS.forEach((e) => removeEventListener(e, endIntro));
+  po.removeEventListener('pointerdown', endIntro);
+  const kind = po.dataset.kind as Kind;
+  html.classList.add('po-end');
+  const finish = () => { po.classList.add('done'); po.getAnimations().forEach((a) => a.cancel()); stage?.getAnimations({ subtree: true }).forEach((a) => a.cancel()); };
+  if (EXIT[kind] === 'curtain') {
+    const ease = 'cubic-bezier(.65, 0, .35, 1)';
+    const ms = kind === 'mohsen' ? 1100 : 900;
+    stage?.firstElementChild?.animate([{ transform: 'translateY(0) scale(1)', opacity: 1 }, { transform: 'translateY(-16vh) scale(.84)', opacity: 0 }], { duration: ms * 0.8, easing: ease, fill: 'forwards' });
+    po.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 100% 0)' }], { duration: ms, easing: ease, fill: 'forwards' }).onfinish = finish;
+  } else {
+    po.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, easing: 'ease', fill: 'forwards' }).onfinish = finish;
   }
-  document.getElementById('replay')?.addEventListener('click', () => { scrollTo(0, 0); playIntro(); });
+}
+
+function start() {
+  if (!po || !stage || !tpl) return;
+  leaving = false;
+  po.getAnimations().forEach((a) => a.cancel());
+  po.classList.remove('done');
+  html.classList.remove('po-end');
+  stage.className = 'po__stage';
+  stage.replaceChildren(tpl.content.cloneNode(true));
+  current = run(po.dataset.kind as Kind, po, endIntro);
+  // a tap, key or scroll skips it (after a beat, so the first touch of a scroll doesn't)
+  armed = window.setTimeout(() => EVENTS.forEach((e) => addEventListener(e, endIntro, { passive: true })), 400);
+  po.addEventListener('pointerdown', endIntro);
+}
+
+if (po && stage && tpl && html.classList.contains('po-on')) {
+  start();
+  document.getElementById('replay')?.addEventListener('click', () => { scrollTo(0, 0); start(); });
 } else {
-  html.classList.add('no-po');
+  html.classList.remove('po-on');
+  document.getElementById('replay')?.addEventListener('click', () => {
+    if (!po || !stage || !tpl) return;
+    html.classList.add('po-on'); scrollTo(0, 0); start();
+  });
 }
 
 // ---------- gallery lightbox ----------

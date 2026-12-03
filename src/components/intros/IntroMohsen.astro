@@ -1,0 +1,32 @@
+---
+// The group's opening, as the real site plays it: an unseen pen writes the mark, then the curtain rises.
+import { WORD_STROKES, INNER_DONE, INNER_STROKES, PEN_DONE, PEN_VIEWBOX, type PenStroke } from '../../intros/mohsen-pen';
+const sweep = WORD_STROKES[0];
+const masks: [string, PenStroke[]][] = [['po-inner', INNER_STROKES], ['po-word', WORD_STROKES]];
+---
+<div class="mo-mark">
+  <svg viewBox={PEN_VIEWBOX} class="mo-logo">
+    <defs>
+      {masks.map(([id, strokes]) => (
+        <mask id={id} maskUnits="userSpaceOnUse" x="0" y="0" width="302" height="333">
+          <g class="mo-strokes">
+            {strokes.map((s) => <path d={s.d} stroke-width={s.w} pathLength="1" style={`animation-delay:${s.at}s;animation-duration:${s.dur}s`} />)}
+          </g>
+        </mask>
+      ))}
+      <radialGradient id="po-tip">
+        <stop offset="0" stop-color="#eaf4ff" stop-opacity="1" />
+        <stop offset=".35" stop-color="#9cc9ff" stop-opacity=".55" />
+        <stop offset="1" stop-color="#4ea2fb" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <image href="/projects/mohsen/logo-inner.png" width="302" height="333" mask="url(#po-inner)" />
+    <image href="/projects/mohsen/logo-word.png" width="302" height="333" mask="url(#po-word)" />
+    <image href="/projects/mohsen/logo-inner.png" width="302" height="333" class="mo-fill" style={`animation-delay:${INNER_DONE}s`} />
+    <image href="/projects/mohsen/logo-word.png" width="302" height="333" class="mo-fill" style={`animation-delay:${PEN_DONE}s`} />
+    <circle r="11" fill="url(#po-tip)" opacity="0">
+      <animateMotion path={sweep.d} begin={`${sweep.at}s`} dur={`${sweep.dur}s`} fill="freeze" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.45 0.05 0.35 1" />
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.85;1" begin={`${sweep.at}s`} dur={`${sweep.dur + 0.15}s`} fill="freeze" />
+    </circle>
+  </svg>
+</div>

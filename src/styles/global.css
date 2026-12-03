@@ -71,8 +71,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .btn:not(.btn--solid):hover { border-color: var(--sage); }
 .btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
 .hero__photo { position: relative; justify-self: center; width: min(380px, 100%); }
-.hero__frame { aspect-ratio: 1 / 1.05; border-radius: 28px; overflow: hidden; background: var(--bg-2); box-shadow: var(--shadow); border: 1px solid var(--line); }
-.hero__frame img { width: 100%; height: 100%; object-fit: cover; }
+.hero__frame { position: relative; aspect-ratio: 820 / 895; }
+.hero__frame::before { content: ""; position: absolute; inset: 15% 0 0; border-radius: 999px 999px 32px 32px; border: 1px solid var(--line); box-shadow: var(--shadow);
+  background: radial-gradient(circle at 50% 30%, var(--surface), transparent 62%), linear-gradient(165deg, var(--accent-soft), color-mix(in srgb, var(--sage) 60%, var(--bg-2))); }
+.hero__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; clip-path: inset(-10% -10% 0 -10% round 0 0 32px 32px); filter: drop-shadow(0 18px 24px rgba(20, 40, 28, .18)); }
 .hero__badge { position: absolute; inset-inline-end: -14px; bottom: 28px; display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); font-size: 14px; font-weight: 600; white-space: nowrap; }
 .hero__badge i { width: 8px; height: 8px; border-radius: 50%; background: #3fb950; box-shadow: 0 0 0 4px rgba(63, 185, 80, .2); }
 @media (max-width: 760px) { .hero__in { grid-template-columns: 1fr; } .hero__photo { order: -1; width: min(260px, 70vw); } .hero__badge { inset-inline: auto; left: 50%; transform: translateX(-50%); bottom: -16px; } }
@@ -131,6 +133,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .step { display: grid; grid-template-rows: auto 1fr; gap: 16px; }
 .step__screen { border-radius: 18px; overflow: hidden; min-height: 300px; display: flex; }
 .step__screen > * { flex: 1; }
+.step__img { background: #0b0b0d; border: 1px solid var(--line); }
+.step__img { height: 300px; }
+.step__img img { width: 100%; height: 100%; object-fit: cover; }
 .step h3 { font-size: 20px; font-weight: 800; }
 .step p { color: var(--muted); font-size: 15px; margin-top: 4px; }
 .step__stat { display: block; font-size: 15px; margin-top: 8px; font-weight: 600; }

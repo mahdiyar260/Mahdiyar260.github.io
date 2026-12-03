@@ -46,7 +46,7 @@ const host = (u: string) => u.replace(/^https?:\/\//, '');
           </div>
         </div>
         <div class="hero__photo rv" style="--d:2">
-          <div class="hero__frame"><img src="/profile.jpg" alt={t.photo(SITE.name)} width="760" height="798" /></div>
+          <div class="hero__frame"><img src="/profile-cut.webp" alt={t.photo(SITE.name)} width="820" height="895" fetchpriority="high" /></div>
           <span class="hero__badge"><i></i>{t.available}</span>
         </div>
       </div>
@@ -85,17 +85,7 @@ const host = (u: string) => u.replace(/^https?:\/\//, '');
         </div>
         <div class="steps">
           <article class="step rv">
-            <div class="step__screen tar">
-              <div class="tar__card" aria-hidden="true" dir="rtl" lang="fa">
-                <h4>رزرو نمایش «بی‌باکان»</h4>
-                <small>گروه فرهنگی هنری محسن · غدیر</small>
-                <div class="tar__field"><span>نام سرگروه</span>علی رضایی</div>
-                <div class="tar__field"><span>تعداد آقایان</span><div class="tar__count"><i>+</i>۲<i>−</i></div></div>
-                <div class="tar__field"><span>تعداد بانوان</span><div class="tar__count"><i>+</i>۳<i>−</i></div></div>
-                <div class="tar__days"><span class="off">چهارشنبه</span><span class="on">پنجشنبه</span><span>جمعه</span></div>
-                <div class="tar__btn">ثبت نهایی</div>
-              </div>
-            </div>
+            <div class="step__screen step__img"><img src="/projects/steps/tarsayan.webp" alt={t.tarAlt} width="520" height="1125" loading="lazy" style="object-position:50% 24%" /></div>
             <div>
               <h3>{t.tarTitle}</h3>
               <p>{t.tarText}</p>
@@ -104,24 +94,7 @@ const host = (u: string) => u.replace(/^https?:\/\//, '');
           </article>
 
           <article class="step rv" style="--d:1">
-            <div class="step__screen api" aria-hidden="true">
-              <div>
-                <div class="api__bar"><span class="api__method">GET</span><span class="api__url">/project/12</span><span class="api__status">200 OK · 24ms</span></div>
-<pre>{`{
-  `}<span class="k">"id"</span>: <span class="n">12</span>{`,
-  `}<span class="k">"title"</span>: <span class="s">"Website redesign"</span>{`,
-  `}<span class="k">"members"</span>: <span class="n">4</span>{`,
-  `}<span class="k">"tasks"</span>: [
-    {`{ `}<span class="k">"title"</span>: <span class="s">"Login page"</span>{`,
-      `}<span class="k">"assignee"</span>: <span class="s">"sara"</span>{`,
-      `}<span class="k">"status"</span>: <span class="s">"done"</span>{` },
-    { `}<span class="k">"title"</span>: <span class="s">"Payments API"</span>{`,
-      `}<span class="k">"assignee"</span>: <span class="s">"reza"</span>{`,
-      `}<span class="k">"status"</span>: <span class="s">"doing"</span>{` }
-  ]
-}`}</pre>
-              </div>
-            </div>
+            <div class="step__screen step__img"><img src="/projects/steps/teamwork.webp" alt={t.teamAlt} width="760" height="560" loading="lazy" style="object-position:50% 0" /></div>
             <div>
               <h3>TeamWork Management</h3>
               <p>{t.teamText}</p>
