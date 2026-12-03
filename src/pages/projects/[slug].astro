@@ -47,6 +47,7 @@ const vars = `--bg-c:${p.theme.bg};--ink-c:${p.theme.ink};--acc-c:${p.theme.acce
               {p.url && <a class="pj__btn" href={p.url} target="_blank" rel="noopener">دیدن سایت زنده</a>}
               {pg.intro && <button class="pj__btn pj__btn--ghost" id="replay" type="button">پخش دوباره‌ی ورودی</button>}
             </div>
+            {pg.introNote && <p class="pj__note">{pg.introNote}</p>}
             <figure class="pj__lead shot" data-i="0">
               <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span class="ltr">{host ?? p.nameEn}</span></div>
               <img src={pg.shots[0].src} alt={pg.shots[0].cap} width="1280" height="800" />
@@ -64,6 +65,7 @@ const vars = `--bg-c:${p.theme.bg};--ink-c:${p.theme.ink};--acc-c:${p.theme.acce
 
           <section class="pj__sec">
             <h2 class="pj__h"><span>گالری</span><em>تصاویر</em><small class="ltr">GALLERY</small></h2>
+            {pg.sample && <p class="pj__note pj__note--top">تصاویر از اجرای واقعی نرم‌افزار گرفته شده‌اند، اما داده‌های داخل آن‌ها نمونه و ساختگی است تا اطلاعات کارفرما محفوظ بماند.</p>}
             <div class="pj__gal">
               {pg.shots.slice(1).map((s, i) => (
                 <figure class="shot" data-i={i + 1}>
@@ -192,6 +194,7 @@ const vars = `--bg-c:${p.theme.bg};--ink-c:${p.theme.ink};--acc-c:${p.theme.acce
   .pj__soon { width: min(720px, 100%); aspect-ratio: 16 / 9; position: relative; border-radius: 20px; overflow: hidden; margin-top: 12px; }
   .pj__soon > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .pj__note { opacity: .65; font-size: 15px; }
+  .pj__note--top { margin: -20px 0 28px; max-width: 46em; }
 
   .lb { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; color: var(--ink-c); }
   .lb::backdrop { background: color-mix(in srgb, var(--bg-c) 92%, #000); }
@@ -227,4 +230,39 @@ const vars = `--bg-c:${p.theme.bg};--ink-c:${p.theme.ink};--acc-c:${p.theme.acce
   [data-skin='fava'] .shot::before { top: 42px; right: 8px; border-left: 0; border-bottom: 0; }
   [data-skin='fava'] .shot::after { bottom: 8px; left: 8px; border-right: 0; border-top: 0; }
   [data-skin='fava'] .shot:has(figcaption)::after { bottom: 52px; }
+
+  /* ---------- skin: Kalano (clean light dashboard, blue, striped cards) ---------- */
+  [data-skin='kalano'] .pj__bg { background: #f5f7fb; }
+  [data-skin='kalano'] .pj__hl li { background: #fff; border: 1px solid #e3e8f2; border-inline-start: 4px solid var(--acc-c); border-radius: 14px; box-shadow: 0 1px 2px rgba(20,33,61,.06); }
+  [data-skin='kalano'] .pj__btn { border-radius: 10px; }
+  [data-skin='kalano'] .shot { box-shadow: 0 20px 50px -30px rgba(20,33,61,.45); border-color: #e3e8f2; background: #fff; }
+  [data-skin='kalano'] .shot__bar { background: #eef2f9; }
+  [data-skin='kalano'] .pj__kind::before { content: ''; display: inline-block; width: 22px; height: 22px; border-radius: 7px; vertical-align: -5px; margin-inline-end: 8px;
+    background: var(--acc-c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8'/%3E%3C/svg%3E") center / 14px no-repeat; }
+
+  /* ---------- skin: aimprime (warm cream, calm purple, soft round cards) ---------- */
+  [data-skin='aimprime'] .pj__bg { background: radial-gradient(60% 50% at 50% 0%, rgba(167,105,240,.16), transparent 70%), #f5f0ea; }
+  [data-skin='aimprime'] h1 em, [data-skin='aimprime'] .pj__h em { background: linear-gradient(90deg, #6d28d9, #c026d3); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  [data-skin='aimprime'] .pj__hl li { background: #fdfbf8; border: 1px solid #ebe2d6; border-radius: 28px; box-shadow: 0 20px 40px -30px rgba(80,50,30,.35); }
+  [data-skin='aimprime'] .shot { border-radius: 24px; background: #fdfbf8; border-color: #ebe2d6; box-shadow: 0 30px 60px -36px rgba(80,50,30,.45); }
+  [data-skin='aimprime'] .shot__bar { background: #efe7dc; }
+  [data-skin='aimprime'] .pj__btn:not(.pj__btn--ghost) { background: #6d28d9; color: #fff; box-shadow: 0 10px 24px -12px #6d28d9; }
+
+  /* ---------- skin: Mohsen (night stage, lavender light, arches) ---------- */
+  [data-skin='mohsen'] .pj__bg { background: radial-gradient(70% 50% at 50% 0%, rgba(140,110,230,.28), transparent 70%), linear-gradient(#120e26, #0b0918 60%); }
+  [data-skin='mohsen'] .pj__btn:not(.pj__btn--ghost) { background: linear-gradient(90deg, #b89cf0, #9fb6ff); color: #120e26; }
+  [data-skin='mohsen'] .pj__hl li { background: rgba(255,255,255,.04); border-color: rgba(184,156,240,.18); border-radius: 120px 120px 18px 18px; padding-top: 44px; text-align: center; justify-items: center; }
+  [data-skin='mohsen'] .shot { border-radius: 18px; border-color: rgba(184,156,240,.2); }
+  [data-skin='mohsen'] .pj__lead { border-radius: 200px 200px 18px 18px; }
+  [data-skin='mohsen'] .pj__lead .shot__bar { padding-top: 22px; }
+
+  /* ---------- skin: YouTube Viralizer (dark control panel, indigo) ---------- */
+  [data-skin='viralizer'] .pj__bg { background: #0f1115; }
+  [data-skin='viralizer'] .pj__kind { font-family: 'JetBrains Mono', 'Vazirmatn Variable', monospace; font-size: 13px; }
+  [data-skin='viralizer'] .pj__hl li { background: #16191f; border-color: #262b33; border-radius: 12px; }
+  [data-skin='viralizer'] .pj__hl li:nth-child(3) { border-inline-start: 4px solid #ef5350; }
+  [data-skin='viralizer'] .pj__hl li:nth-child(4) { border-inline-start: 4px solid #f2c94c; }
+  [data-skin='viralizer'] .pj__btn { border-radius: 8px; }
+  [data-skin='viralizer'] .pj__btn:not(.pj__btn--ghost) { color: #0f1115; }
+  [data-skin='viralizer'] .shot { border-radius: 12px; border-color: #262b33; background: #16191f; }
 </style>
