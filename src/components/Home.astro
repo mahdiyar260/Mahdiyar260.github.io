@@ -117,7 +117,7 @@ const other = lang === 'fa' ? SITE.nameEn : 'مهدیار افسری';
         <div class="contact">
           {contacts.map((c, i) => (
             <a class="ct rv" style={`--d:${i % 4}`} href={c.href} aria-label={c.label} title={c.label} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
-              <Icon name={c.key} />
+              {c.key === 'eitaa' || c.key === 'bale' ? <span class="mk" style={`--o:url(/projects/logos/${c.key}-out.png);--i:url(/projects/logos/${c.key}-in.png)`}><i></i></span> : <Icon name={c.key} />}
             </a>
           ))}
         </div>

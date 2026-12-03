@@ -137,7 +137,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .ct { display: grid; place-items: center; aspect-ratio: 1; color: var(--accent); border-radius: 18px; transition: transform .4s var(--ease), color .2s, background .2s; }
 .ct:hover { transform: translateY(-3px); color: var(--accent-strong); background: var(--accent-soft); }
 .ct svg { width: 34px; height: 34px; }
-.mk { width: 34px; height: 34px; background: currentColor; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+.mk { position: relative; width: 34px; height: 34px; background: var(--accent-soft); -webkit-mask: var(--o) center / contain no-repeat; mask: var(--o) center / contain no-repeat; }
+.mk i { position: absolute; inset: 0; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
 .foot { padding: 28px 16px 32px; text-align: center; display: grid; gap: 0; font-size: 15px; border-top: 1px solid var(--line); margin-top: 40px; }
 .foot span { color: var(--muted); font-size: 14px; }
 
