@@ -128,10 +128,10 @@ export const EDUCATION = {
   degree: { title: 'کارشناسی مهندسی کامپیوتر', place: 'دانشگاه تهران', note: 'در حال تحصیل' },
   mentorship: { title: 'منتورینگ سه‌ماهه‌ی بک‌اند', place: 'باسلام', note: 'FastAPI · PostgreSQL · Redis' },
   courses: [
-    { topic: 'پایتون', teachers: 'جادی، کاظم فولادی قلعه، راضیه قیاسی، فرشید شیرافکن، عرفان صابری' },
-    { topic: 'HTML، CSS و JavaScript', teachers: 'امیر عبدالهی' },
-    { topic: 'C++', teachers: 'کوئرا کالج، فرشید شیرافکن، کاظم فولادی قلعه، راضیه قیاسی' },
-    { topic: 'Git', teachers: 'جادی میرمیرانی' },
+    { cat: 'prog', topic: 'پایتون', teachers: 'جادی، کاظم فولادی قلعه، راضیه قیاسی، فرشید شیرافکن، عرفان صابری' },
+    { cat: 'prog', topic: 'C++', teachers: 'کوئرا کالج، فرشید شیرافکن، کاظم فولادی قلعه، راضیه قیاسی' },
+    { cat: 'web', topic: 'HTML، CSS و JavaScript', teachers: 'امیر عبدالهی' },
+    { cat: 'tools', topic: 'Git', teachers: 'جادی میرمیرانی' },
   ],
 };
 

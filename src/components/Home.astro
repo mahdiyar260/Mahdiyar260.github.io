@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Art from './Art.astro';
 import Icon from './Icon.astro';
 import { content, href, type Lang } from '../data/i18n';
 
@@ -8,7 +7,12 @@ const { lang } = Astro.props as { lang: Lang };
 const { t, SITE, CONTACTS, PROJECTS, EDUCATION, SKILLS } = content(lang);
 
 const arrow = '<svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg>';
-const host = (u: string) => u.replace(/^https?:\/\//, '');
+const LOGO: Record<string, string> = { fava: 'fava.svg', mohsen: 'mohsen.png', aimprime: 'aimprime.svg', kalano: 'kalano.svg', viralizer: 'viralizer.svg', rowzeh: 'rowzeh.svg' };
+const ORDER = ['phone', 'email', 'linkedin', 'github', 'telegram', 'whatsapp', 'eitaa', 'bale'];
+const contacts = ORDER.map((k) => CONTACTS.find((c) => c.key === k)!);
+const sun = '<svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2.5M12 19.5V22M4.2 4.2 6 6M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" /></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" /></svg>';
+const cats = ['prog', 'web', 'tools'];
+const other = lang === 'fa' ? SITE.nameEn : 'مهدیار افسری';
 ---
 <Base intro lang={lang} alt={href(t.switchTo)}>
   <div class="intro" id="intro" aria-hidden="true">
@@ -18,125 +22,79 @@ const host = (u: string) => u.replace(/^https?:\/\//, '');
 
   <header class="nav" id="nav">
     <div class="wrap nav__in">
+      <div class="nav__side">
+        <nav class="nav__links" aria-label={t.sections}>
+          <a href="#work">{t.work}</a>
+          <a href="#about">{t.about}</a>
+          <a href="#contact">{t.contact}</a>
+        </nav>
+        <button class="icon-btn theme theme--m" type="button" aria-label={t.theme} data-tip={t.theme}><Fragment set:html={sun} /></button>
+      </div>
       <a class="nav__brand" href="#top">{SITE.name}</a>
-      <nav class="nav__links" aria-label={t.sections}>
-        <a href="#work">{t.work}</a>
-        <a href="#about">{t.about}</a>
-        <a href="#contact">{t.contact}</a>
-      </nav>
-      <a class="lang" href={href(t.switchTo)} hreflang={t.switchTo} lang={t.switchTo} aria-label={t.switchAria}>{t.switchLabel}</a>
-      <button class="theme" id="theme" type="button" aria-label={t.theme}>
-        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2.5M12 19.5V22M4.2 4.2 6 6M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" /></svg>
-        <svg class="moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" /></svg>
-      </button>
+      <div class="nav__side nav__side--end">
+        <button class="icon-btn theme theme--d" type="button" aria-label={t.theme} data-tip={t.theme}><Fragment set:html={sun} /></button>
+        <a class="icon-btn lang" href={href(t.switchTo)} hreflang={t.switchTo} lang={t.switchTo} aria-label={t.switchTip} data-tip={t.switchTip}>{t.switchLabel}</a>
+      </div>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero" id="top">
-      <div class="wrap hero__in">
-        <div>
-          <p class="eyebrow rv">{SITE.title} · Python</p>
-          <h1 class="rv">{SITE.name}</h1>
-          <p class="hero__title rv" style="--d:1">{t.study} <span>· {t.uni}</span></p>
-          <p class="hero__lead rv" style="--d:2">{SITE.lead}</p>
-          <div class="hero__cta rv" style="--d:3">
-            <a class="btn btn--solid" href="#work">{t.seeWork}</a>
-            <a class="btn" href="#contact">{t.talk}</a>
-          </div>
-        </div>
-        <div class="hero__photo rv" style="--d:2">
-          <div class="hero__frame"><img src="/profile-cut.webp" alt={t.photo(SITE.name)} width="820" height="878" fetchpriority="high" /></div>
-          <span class="hero__badge"><i></i>{t.available}</span>
-        </div>
-      </div>
+    <section class="hero snap" id="top">
+      <div class="hero__photo"><img src="/profile-cut.webp" alt={t.photo(SITE.name)} width="820" height="878" fetchpriority="high" /></div>
+      <h1>{SITE.name}</h1>
+      <p>{SITE.title}</p>
+      <p>{t.studyLine}</p>
+      <p class="hero__tag">{t.tag1}</p>
+      <p>{t.tag2}</p>
     </section>
 
-    <section class="sec" id="work">
+    <section class="sec snap" id="work">
       <div class="wrap">
-        <div class="sec__head rv">
-          <h2>{t.work}</h2>
-          <p>{t.workLead}</p>
-        </div>
-        <div class="projects">
-          {PROJECTS.map((p, i) => (
-            <a class="card rv" href={href(lang, `/projects/${p.slug}/`)} style={`--d:${i % 2};--bg-c:${p.theme.bg};--ink-c:${p.theme.ink};--acc-c:${p.theme.accent};--soft-c:${p.theme.soft}`}>
-              <div class="card__art">{p.cover ? <img src={p.cover} alt={t.cover(p.name)} width="800" height="500" loading="lazy" /> : <Art p={p} />}</div>
-              <div class="card__body">
-                <div class="card__top">
-                  <span class="card__kind">{p.kind}</span>
-                  <span class="card__live ltr">{p.url ? host(p.url) : p.status}</span>
-                </div>
+        <h2 class="sr">{t.work}</h2>
+        <ul class="pjs">
+          {PROJECTS.map((p) => (
+            <li class="pj rv">
+              <img class="pj__logo" src={`/projects/logos/${LOGO[p.slug]}`} alt="" width="56" height="56" loading="lazy" />
+              <div class="pj__txt">
                 <h3>{p.name}</h3>
-                <p>{p.summary}</p>
-                <span class="card__go">{t.open} <Fragment set:html={arrow} /></span>
+                <p>{t.blurb[p.slug]}</p>
+                <a class="pj__go" href={href(lang, `/projects/${p.slug}/`)}>{t.more} <Fragment set:html={arrow} /></a>
               </div>
-            </a>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
 
-    <section class="sec sec--tint" id="first-steps">
+    <section class="sec snap" id="first-steps">
       <div class="wrap">
-        <div class="sec__head rv">
-          <h2>{t.first}</h2>
-          <p>{t.firstLead}</p>
+        <h2 class="sec__h rv">{t.first}</h2>
+        <div class="zig">
+          <figure class="zig__i zig__i--a rv"><img src="/projects/steps/tarsayan.webp" alt={t.tarAlt} width="520" height="1125" loading="lazy" /></figure>
+          <figure class="zig__i zig__i--b rv"><img src="/projects/steps/teamwork.webp" alt={t.teamAlt} width="760" height="560" loading="lazy" /></figure>
+          <figure class="zig__i zig__i--c rv"><img src="/projects/steps/moderation.webp" alt={t.modAlt} width="1500" height="960" loading="lazy" /></figure>
         </div>
-        <div class="steps">
-          <article class="step rv">
-            <div class="step__screen step__img"><img src="/projects/steps/tarsayan.webp" alt={t.tarAlt} width="520" height="1125" loading="lazy" style="object-position:50% 24%" /></div>
-            <div>
-              <h3>{t.tarTitle}</h3>
-              <p>{t.tarText}</p>
-              <span class="step__stat"><b>{t.tarStat[0]}</b> {t.tarStat[1]}</span>
-            </div>
-          </article>
-
-          <article class="step rv" style="--d:1">
-            <div class="step__screen step__img"><img src="/projects/steps/teamwork.webp" alt={t.teamAlt} width="760" height="560" loading="lazy" style="object-position:50% 0" /></div>
-            <div>
-              <h3>TeamWork Management</h3>
-              <p>{t.teamText}</p>
-            </div>
-          </article>
-
-          <article class="step rv" style="--d:2">
-            <div class="step__screen term" id="term" aria-label={t.termAria}>
-              <div>
-                <div class="term__bar"><i></i><i></i><i></i></div>
-                <div class="term__body">
-                  <div class="l" style="--i:0"><span class="p">$</span> python moderation.py clip.mp4</div>
-                  <div class="l" style="--i:1"><span class="d">▸</span> frames   30 × 384px      <span class="t">0.7s</span></div>
-                  <div class="l" style="--i:2"><span class="d">▸</span> audio    mono 16kHz      <span class="t">0.4s</span></div>
-                  <div class="l" style="--i:3"><span class="d">▸</span> vision   qwen3-vl-flash  <span class="t">3.2s</span></div>
-                  <div class="l" style="--i:4"><span class="d">▸</span> speech   gpt-4o-transcribe</div>
-                  <div class="l" style="--i:5"><span class="d">▸</span> audit    gpt-oss-safeguard <span class="t">1.8s</span></div>
-                  <div class="l" style="--i:6"><span class="ok">✓ SAFE</span>   total <span class="t">8.6s</span></div>
-                  <div class="l" style="--i:7"><span class="p">$</span> <span class="term__cursor"></span></div>
-                </div>
-              </div>
-            </div>
-            <div>
-              <h3>Video Moderation</h3>
-              <p>{t.modText}</p>
-            </div>
-          </article>
-        </div>
+        <ol class="notes">
+          {[t.tarTitle, t.teamTitle, t.modTitle].map((n, i) => (
+            <li class="rv"><h3>{n}</h3><p>{t.stepText[i]}</p></li>
+          ))}
+        </ol>
       </div>
     </section>
 
-    <section class="sec" id="about">
+    <section class="sec snap" id="about">
       <div class="wrap">
-        <div class="sec__head rv"><h2>{t.about}</h2></div>
+        <h2 class="sec__h rv">{t.about}</h2>
         <div class="edu">
-          <div class="edu__main rv">
-            <div class="badge"><em>{EDUCATION.degree.note}</em><b>{EDUCATION.degree.title}</b><span>{EDUCATION.degree.place}</span></div>
-            <div class="badge"><em class="ltr">{EDUCATION.mentorship.note}</em><b>{EDUCATION.mentorship.title}</b><span>{EDUCATION.mentorship.place}</span></div>
-            <details class="courses">
-              <summary>{t.courses}</summary>
-              <ul>{EDUCATION.courses.map((c) => <li><b>{c.topic}</b><span>{c.teachers}</span></li>)}</ul>
-            </details>
+          <div class="rv">
+            <p class="mentor">{t.mentor}</p>
+            <p class="mentor__n">{EDUCATION.mentorship.title} · <span class="ltr">{EDUCATION.mentorship.note}</span></p>
+            {cats.map((c) => (
+              <div class="cat">
+                <h3>{t.cats[c]}</h3>
+                <ul class="rows">{EDUCATION.courses.filter((x) => x.cat === c).map((x) => <li><b dir="auto">{x.topic}</b><span>{x.teachers}</span></li>)}</ul>
+              </div>
+            ))}
           </div>
           <div class="skills rv" style="--d:1">
             <h3>{t.core}</h3>
@@ -148,28 +106,20 @@ const host = (u: string) => u.replace(/^https?:\/\//, '');
       </div>
     </section>
 
-    <section class="sec" id="contact">
+    <section class="sec snap sec--last" id="contact">
       <div class="wrap">
-        <div class="sec__head rv">
-          <h2>{t.talk}</h2>
-          <p>{t.contactLead}</p>
-        </div>
+        <h2 class="sec__h rv">{t.contactTitle}</h2>
         <div class="contact">
-          {CONTACTS.map((c, i) => (
-            <a class="ct rv" style={`--d:${i % 4}`} href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
+          {contacts.map((c, i) => (
+            <a class="ct rv" style={`--d:${i % 4}`} href={c.href} aria-label={c.label} title={c.label} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
               <Icon name={c.key} />
-              <b>{c.label}</b>
-              <span class:list={{ ltr: c.ltr }}>{c.value}</span>
             </a>
           ))}
         </div>
       </div>
+      <footer class="foot"><b>{SITE.name}</b><span class={lang === 'fa' ? 'ltr' : ''}>{other}</span></footer>
     </section>
   </main>
-
-  <footer class="foot">
-    <div class="wrap"><span>{lang === 'fa' ? `${SITE.name} · ${SITE.nameEn}` : SITE.name}</span><span>{t.foot}</span></div>
-  </footer>
 
   <script>
     import '../scripts/home';

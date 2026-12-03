@@ -64,10 +64,10 @@ export const EDUCATION_EN = {
   degree: { title: 'B.Sc. in Computer Engineering', place: 'University of Tehran', note: 'In progress' },
   mentorship: { title: 'Three-month backend mentorship', place: 'Basalam', note: 'FastAPI · PostgreSQL · Redis' },
   courses: [
-    { topic: 'Python', teachers: 'Jadi, Kazem Fouladi Ghaleh, Razieh Ghiasi, Farshid Shirafkan, Erfan Saberi' },
-    { topic: 'HTML, CSS & JavaScript', teachers: 'Amir Abdollahi' },
-    { topic: 'C++', teachers: 'Quera College, Farshid Shirafkan, Kazem Fouladi Ghaleh, Razieh Ghiasi' },
-    { topic: 'Git', teachers: 'Jadi Mirmirani' },
+    { cat: 'prog', topic: 'Python', teachers: 'Jadi, Kazem Fouladi Ghaleh, Razieh Ghiasi, Farshid Shirafkan, Erfan Saberi' },
+    { cat: 'prog', topic: 'C++', teachers: 'Quera College, Farshid Shirafkan, Kazem Fouladi Ghaleh, Razieh Ghiasi' },
+    { cat: 'web', topic: 'HTML, CSS & JavaScript', teachers: 'Amir Abdollahi' },
+    { cat: 'tools', topic: 'Git', teachers: 'Jadi Mirmirani' },
   ],
 };
 
