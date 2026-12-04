@@ -148,8 +148,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ---------- opening: the name is written, then the curtain lifts ---------- */
 .intro { display: none; }
-[data-intro="full"] .intro { display: grid; position: fixed; inset: 0; z-index: 100; place-items: center; background: var(--bg); }
-[data-intro="full"] body { overflow: hidden; }
+[data-intro="full"] .intro, [data-intro="lifting"] .intro { display: grid; position: fixed; inset: 0; z-index: 100; place-items: center; background: #0d120f; --ink: #e8efe6; --hl: #8fd09a; }
+[data-intro="full"] body, [data-intro="lifting"] body { overflow: hidden; }
 .cli { --f: clamp(19px, 5.6vw, 30px); font-family: var(--mono); font-size: var(--f); color: var(--ink); direction: ltr; text-align: left; width: 19.5ch; visibility: hidden; }
 .cli.ready { visibility: visible; }
 .cli p { line-height: 1.9; white-space: nowrap; height: 1.9em; }
@@ -164,8 +164,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @keyframes blink { 50% { opacity: 0; } }
 @keyframes fadein { to { opacity: 1; } }
 .flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
-.intro.lift { opacity: 0; transition: opacity .8s ease .22s; }
-.intro.lift .flash { opacity: 1; transition: opacity .2s ease-out; }
+.intro.lift { opacity: 0; transition: opacity .9s ease .2s; }
+.intro.lift .flash { opacity: 1; transition: opacity .12s ease-out; }
 .cli__l + .cli__o + .cli__l { margin-top: .5em; }
 @keyframes fadein { to { opacity: 1; } }
 
