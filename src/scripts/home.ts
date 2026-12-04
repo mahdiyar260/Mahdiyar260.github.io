@@ -31,12 +31,12 @@ if (intro && root.dataset.intro === 'full') {
     const big = { a1c: tf(A1, cx, 1), a1o: tf(A1, cx - D, 1), a2c: tf(A2, cx, 1), a2o: tf(A2, cx + D, 1), c: tf(C, cx, 1).replace(' scaleX(1)', '') };
     cur.style.transform = big.c; a1.style.opacity = '0'; a2.style.opacity = '0';
     a1.style.transform = big.a1c; a2.style.transform = big.a2c;
-    bar.style.cssText = 'width:.09em;height:1.1em;transform:translate(-50%,-50%) rotate(20deg);clip-path:inset(100% 0 0 0)';
+    bar.style.cssText = 'width:.09em;height:1.1em;transform:translate(-50%,-50%) rotate(20deg);clip-path:inset(0 0 100% 0)';
     cli.classList.add('ready');
     const run = (el: HTMLElement | Element, kf: Keyframe[], ms: number, delay = 0) => el.animate(kf, { duration: ms, delay, easing: E, fill: 'both' }).finished;
 
     // 1. the slash is drawn
-    await run(bar, [{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)' }], 650);
+    await run(bar, [{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)' }], 650);
     if (done) return;
     // 2. < and > come out of its sides: </>
     await Promise.all([

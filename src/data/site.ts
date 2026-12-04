@@ -89,20 +89,20 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'kalano',
-    name: 'کالانو',
-    nameEn: 'Kalano',
+    name: 'کندو',
+    nameEn: 'Kandoo',
     kind: 'نرم‌افزار انبارداری',
     summary: 'مدیریت انبار برای چند شرکت روی یک سامانه: موجودی، تاریخ انقضا، ورود و خروج کالا، هشدارها و دسترسی دقیق برای هر کارمند.',
     tags: ['چند شرکت', 'هشدار انقضا', 'گزارش حرکت کالا'],
-    url: 'https://kandoo.brjp.onrender.com',
+    url: 'https://kandoo-brjp.onrender.com',
     theme: { bg: '#f5f7fb', ink: '#14213d', accent: '#2a6ae0', soft: '#dde6f8' },
     art: 'shelves',
     cover: '/projects/kalano/cover.webp',
   },
   {
     slug: 'viralizer',
-    name: 'YouTube Viralizer',
-    nameEn: 'YouTube Viralizer',
+    name: 'yv-tools',
+    nameEn: 'yv-tools',
     kind: 'سیستم رشد کانال یوتیوب',
     summary: 'ویدیوهای موفق هر حوزه را بررسی می‌کند، عنوان و تامبنیل می‌سازد، ویدیو را منتشر می‌کند و بعد لحظه‌هایی را که بیننده می‌رود پیدا می‌کند.',
     tags: ['انتشار خودکار', 'تحلیل ویدیو', 'ساخت تامبنیل'],
@@ -130,8 +130,8 @@ export const EDUCATION = {
   courses: [
     { cat: 'prog', topic: 'پایتون', teachers: 'جادی، دکتر کاظم فولادی قلعه، مهندس راضیه قیاسی، دکتر فرشید شیرافکن، مهندس عرفان صابری' },
     { cat: 'prog', topic: 'C++', teachers: 'کوئرا کالج، دکتر فرشید شیرافکن، دکتر کاظم فولادی قلعه، مهندس راضیه قیاسی' },
-    { cat: 'web', topic: 'HTML، CSS و JavaScript', teachers: 'مهندس امیر عبداللهی' },
     { cat: 'tools', topic: 'Git', teachers: 'جادی میرمیرانی' },
+    { cat: 'web', topic: 'وب', sub: 'HTML, CSS, JavaScript', teachers: 'مهندس امیر عبداللهی' },
   ],
 };
 

@@ -111,24 +111,21 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .notes p { color: var(--muted); font-size: 15.5px; }
 
 /* ---------- courses & skills ---------- */
-.edu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 6vw, 72px); max-width: 1000px; margin-inline: auto; }
+.mentorbox { text-align: center; margin-bottom: clamp(28px, 5vw, 48px); }
 .mentor { font-size: 18px; }
-.mentor__n { color: var(--muted); font-size: 14.5px; margin-bottom: 8px; }
-.cat { margin-top: 22px; }
-.cat h3 { font-size: 13px; font-weight: 600; color: var(--accent); }
-.rows { list-style: none; }
-.rows li { padding-block: 12px; display: grid; gap: 0; font-size: 15px; position: relative; }
-.rows li + li::before { content: ""; position: absolute; top: 0; inset-inline-start: 0; width: 44px; height: 1px; background: var(--line); }
-.rows b { font-weight: 600; }
-[dir="rtl"] .rows b { text-align: right; }
-.rows span { color: var(--muted); display: grid; }
-.rows i { font-style: normal; }
+.mentor__n { color: var(--muted); font-size: 14.5px; }
+.courses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 44px) clamp(20px, 6vw, 72px); max-width: 720px; margin: 0 auto clamp(40px, 7vw, 64px); align-items: start; }
+.course h3 { font-size: 20px; font-weight: 800; color: var(--accent); line-height: 1.5; }
+.course__sub { color: var(--muted); font-size: 13.5px; text-align: start; }
+.course ul { list-style: none; margin-top: 6px; }
+.course li { font-size: 14.5px; line-height: 1.9; }
+[dir='rtl'] .course__sub { text-align: right; }
+.skills { max-width: 720px; margin-inline: auto; }
 .skills h3 { font-size: 15px; color: var(--muted); font-weight: 600; margin-bottom: 12px; }
 .skills h3 + .chips { margin-bottom: 28px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { direction: ltr; unicode-bidi: isolate; font-size: 14px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
 .chips--strong .chip { background: var(--accent-soft); color: var(--accent-strong); border-color: transparent; font-weight: 600; }
-@media (max-width: 760px) { .edu { grid-template-columns: 1fr; } }
 
 /* ---------- contact: logos only, in the theme colour ---------- */
 .sec--last { padding-bottom: 0; }

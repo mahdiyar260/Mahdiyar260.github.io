@@ -40,13 +40,13 @@ export const PROJECTS_EN: Record<string, { name: string; kind: string; summary: 
     tags: ['AI', 'Video production', 'Many brands'],
   },
   kalano: {
-    name: 'Kalano',
+    name: 'Kandoo',
     kind: 'Inventory software',
     summary: 'Inventory for many companies on one system: stock, expiry dates, goods in and out, alerts, and the right access for every employee.',
     tags: ['Many companies', 'Expiry alerts', 'Stock movement reports'],
   },
   viralizer: {
-    name: 'YouTube Viralizer',
+    name: 'yv-tools',
     kind: 'YouTube channel growth system',
     summary: 'Studies the best videos in a niche, writes titles and makes thumbnails, publishes the video, then finds the moments where viewers leave.',
     tags: ['Auto publishing', 'Video analytics', 'Thumbnails'],
@@ -66,8 +66,8 @@ export const EDUCATION_EN = {
   courses: [
     { cat: 'prog', topic: 'Python', teachers: 'Jadi, Dr. Kazem Fouladi Ghaleh, Eng. Razieh Ghiasi, Dr. Farshid Shirafkan, Eng. Erfan Saberi' },
     { cat: 'prog', topic: 'C++', teachers: 'Quera College, Dr. Farshid Shirafkan, Dr. Kazem Fouladi Ghaleh, Eng. Razieh Ghiasi' },
-    { cat: 'web', topic: 'HTML, CSS & JavaScript', teachers: 'Eng. Amir Abdollahi' },
     { cat: 'tools', topic: 'Git', teachers: 'Jadi Mirmirani' },
+    { cat: 'web', topic: 'Web', sub: 'HTML, CSS, JavaScript', teachers: 'Eng. Amir Abdollahi' },
   ],
 };
 

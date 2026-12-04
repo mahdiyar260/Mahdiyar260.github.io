@@ -11,7 +11,6 @@ const LOGO: Record<string, string> = { fava: 'fava.svg', mohsen: 'mohsen.png', a
 const ORDER = ['phone', 'email', 'linkedin', 'github', 'telegram', 'whatsapp', 'eitaa', 'bale'];
 const contacts = ORDER.map((k) => CONTACTS.find((c) => c.key === k)!);
 const sun = '<svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2.5M12 19.5V22M4.2 4.2 6 6M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" /></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" /></svg>';
-const cats = ['prog', 'web', 'tools'];
 const other = lang === 'fa' ? SITE.nameEn : 'مهدیار افسری';
 ---
 <Base intro lang={lang} alt={href(t.switchTo)}>
@@ -60,7 +59,7 @@ const other = lang === 'fa' ? SITE.nameEn : 'مهدیار افسری';
 
     <section class="sec snap" id="work">
       <div class="wrap">
-        <h2 class="sr">{t.work}</h2>
+        <h2 class="sec__h rv">{t.latest}</h2>
         <ul class="pjs">
           {PROJECTS.map((p) => (
             <li class="pj rv">
@@ -95,24 +94,25 @@ const other = lang === 'fa' ? SITE.nameEn : 'مهدیار افسری';
     <section class="sec snap" id="about">
       <div class="wrap">
         <h2 class="sec__h rv">{t.about}</h2>
-        <div class="edu">
-          <div class="rv">
-            <p class="mentor">{t.mentor}</p>
-            <p class="mentor__n">{EDUCATION.mentorship.title}</p>
-            <p class="mentor__n"><span class="ltr">{EDUCATION.mentorship.note}</span></p>
-            {cats.map((c) => (
-              <div class="cat">
-                <h3>{t.cats[c]}</h3>
-                <ul class="rows">{EDUCATION.courses.filter((x) => x.cat === c).map((x) => <li><b dir="auto">{x.topic}</b><span>{x.teachers.split(lang === 'fa' ? '، ' : ', ').map((n) => <i>{n}</i>)}</span></li>)}</ul>
-              </div>
-            ))}
-          </div>
-          <div class="skills rv" style="--d:1">
-            <h3>{t.core}</h3>
-            <div class="chips chips--strong">{SKILLS.core.map((s) => <span class="chip">{s}</span>)}</div>
-            <h3>{t.used}</h3>
-            <div class="chips">{SKILLS.used.map((s) => <span class="chip">{s}</span>)}</div>
-          </div>
+        <div class="mentorbox rv">
+          <p class="mentor">{t.mentor}</p>
+          <p class="mentor__n">{EDUCATION.mentorship.title}</p>
+          <p class="mentor__n"><span class="ltr">{EDUCATION.mentorship.note}</span></p>
+        </div>
+        <div class="courses rv">
+          {EDUCATION.courses.map((x) => (
+            <div class="course">
+              <h3>{/^[\x00-\x7F]/.test(x.topic) ? <bdi dir="ltr">{x.topic}</bdi> : x.topic}</h3>
+              {x.sub && <p class="course__sub ltr">{x.sub}</p>}
+              <ul>{x.teachers.split(lang === 'fa' ? '، ' : ', ').map((n) => <li>{n}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+        <div class="skills rv">
+          <h3>{t.core}</h3>
+          <div class="chips chips--strong">{SKILLS.core.map((s) => <span class="chip">{s}</span>)}</div>
+          <h3>{t.used}</h3>
+          <div class="chips">{SKILLS.used.map((s) => <span class="chip">{s}</span>)}</div>
         </div>
       </div>
     </section>
