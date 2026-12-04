@@ -16,8 +16,16 @@ const other = lang === 'fa' ? SITE.nameEn : 'مهدیار افسری';
 ---
 <Base intro lang={lang} alt={href(t.switchTo)}>
   <div class="intro" id="intro" aria-hidden="true">
-    <svg viewBox="0 0 900 200"><text x="450" y="140" text-anchor="middle">{SITE.name}</text></svg>
-    <p>{SITE.title}</p>
+    <div class="tm">
+      <div class="tm__bar"><i></i><i></i><i></i><span>~/portfolio</span></div>
+      <div class="tm__body">
+        <p class="tm__l" style="--n:6;--at:.3s"><b>$</b> whoami</p>
+        <p class="tm__o" style="--at:1.05s">{SITE.name}</p>
+        <p class="tm__l" style="--n:11;--at:1.5s"><b>$</b> cat role.txt</p>
+        <p class="tm__o" style="--at:2.35s">{SITE.title}</p>
+        <p class="tm__l tm__last" style="--n:12;--at:2.8s"><b>$</b> npm run dev<span class="tm__c"></span></p>
+      </div>
+    </div>
   </div>
 
   <header class="nav" id="nav">

@@ -13,7 +13,7 @@ if (intro && root.dataset.intro === 'full') {
     root.dataset.intro = 'lifting';
     setTimeout(() => { intro.remove(); root.dataset.intro = 'none'; reveal(); }, 1000);
   };
-  const start = () => { intro.classList.add('go'); setTimeout(end, 2900); };
+  const start = () => { intro.classList.add('go'); setTimeout(end, 4000); };
   (document.fonts?.ready ?? Promise.resolve()).then(start);
   ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach((e) => addEventListener(e, end, { once: true, passive: true }));
 } else {

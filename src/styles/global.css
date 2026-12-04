@@ -150,15 +150,23 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .intro { display: none; }
 [data-intro="full"] .intro { display: grid; position: fixed; inset: 0; z-index: 100; place-items: center; background: var(--bg); }
 [data-intro="full"] body { overflow: hidden; }
-.intro svg { width: min(86vw, 760px); overflow: visible; }
-.intro text { font-family: var(--font); font-weight: 800; font-size: 120px; fill: transparent; stroke: var(--ink); stroke-width: 1.4;
-  stroke-dasharray: 900; stroke-dashoffset: 900; }
-.intro p { position: absolute; bottom: 18%; inset-inline: 0; text-align: center; color: var(--muted); opacity: 0; }
-.intro.go text { animation: write 1.9s cubic-bezier(.6, 0, .3, 1) forwards, fillin .6s 1.6s forwards; }
-.intro.go p { animation: fadein .7s 1.9s forwards; }
+.tm { width: min(88vw, 460px); border-radius: 12px; overflow: hidden; background: #14181a; color: #d8e2dc; box-shadow: var(--shadow); direction: ltr; text-align: left; font-family: var(--mono); font-size: clamp(13px, 3.8vw, 16px); }
+.tm__bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: #1d2326; }
+.tm__bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a4448; }
+.tm__bar span { margin-inline-start: 8px; font-size: 12px; color: #8a9a92; }
+.tm__body { padding: 16px 18px 20px; min-height: 9.5em; }
+.tm__body p { line-height: 2; white-space: nowrap; }
+.tm__l b { color: var(--hl); margin-inline-end: .6em; font-weight: 700; }
+.tm__l { width: 0; overflow: hidden; }
+.tm__o { opacity: 0; color: #ffffff; font-family: var(--font); font-weight: 700; direction: rtl; text-align: left; padding-inline-start: 1.4em; }
+[dir='ltr'] .tm__o { direction: ltr; }
+.tm__c { display: inline-block; width: .55em; height: 1.05em; margin-inline-start: 2px; background: #d8e2dc; vertical-align: -.18em; animation: blink 1s steps(2) infinite; }
+.intro.go .tm__l { animation: tmtype .55s steps(var(--n)) var(--at) forwards; }
+.intro.go .tm__last { animation-duration: .6s; }
+.intro.go .tm__o { animation: fadein .25s var(--at) forwards; }
+@keyframes tmtype { from { width: 0; } to { width: calc(var(--n) * 1ch + 2.4em); } }
+@keyframes blink { 50% { opacity: 0; } }
 .intro.lift { transition: transform 1s cubic-bezier(.7, 0, .2, 1); transform: translateY(-100%); }
-@keyframes write { to { stroke-dashoffset: 0; } }
-@keyframes fillin { to { fill: var(--ink); stroke-width: 0; } }
 @keyframes fadein { to { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
