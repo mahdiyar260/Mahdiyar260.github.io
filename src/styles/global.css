@@ -163,7 +163,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .cli__cur--blink s { animation: blink 1s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 @keyframes fadein { to { opacity: 1; } }
-.intro.lift { transition: transform 1s cubic-bezier(.7, 0, .2, 1); transform: translateY(-100%); }
+.flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.intro.lift { opacity: 0; transition: opacity .8s ease .22s; }
+.intro.lift .flash { opacity: 1; transition: opacity .2s ease-out; }
+.cli__l + .cli__o + .cli__l { margin-top: .5em; }
 @keyframes fadein { to { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {

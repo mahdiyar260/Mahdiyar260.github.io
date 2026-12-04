@@ -58,19 +58,19 @@ if (intro && root.dataset.intro === 'full') {
     bar.getAnimations().forEach((an) => an.cancel());
     a1.style.opacity = a2.style.opacity = '1';
     // 4. typed letter by letter
-    const type = async (el: HTMLElement, text: string) => { for (const ch of text) { if (done) return; el.textContent += ch; await sleep(55 + Math.random() * 45); } };
+    const type = async (el: HTMLElement, text: string) => { for (const ch of text) { if (done) return; el.textContent += ch; await sleep(110 + Math.random() * 70); } };
     await sleep(250);
     t1.textContent = ' ';
     await type(t1, 'whoami');
     if (done) return;
-    await sleep(320);
+    await sleep(800);
     cur.style.opacity = '0';
-    o.style.opacity = '1'; o.animate([{ opacity: 0 }, { opacity: 1 }], 160);
-    await sleep(520);
+    o.style.opacity = '1';
+    await sleep(1300);
     l3.style.opacity = '1';
     t3.textContent = ' ';
     await type(t3, 'mahdiyar --help');
-    await sleep(520);
+    await sleep(900);
   };
   const start = async () => { try { await play(); } catch (e) {} end(); };
   (document.fonts?.ready ?? Promise.resolve()).then(start);
