@@ -1,7 +1,7 @@
 // Every piece of text on the site lives here. Edit this file to change content.
 
 export const SITE = {
-  url: 'https://mahdiyar260.github.io',
+  url: 'https://mahdiyar260.ir',
   name: 'مهدیار افسری',
   nameEn: 'Mahdiyar Afsari',
   title: 'توسعه‌دهنده‌ی فول‌استک',
