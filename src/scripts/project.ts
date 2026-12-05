@@ -67,7 +67,7 @@ if (lb && shots.length) {
     i = (n + shots.length) % shots.length;
     img.src = shots[i].src; img.alt = shots[i].cap; cap.textContent = shots[i].cap;
   };
-  document.querySelectorAll<HTMLElement>('.shot[data-i]').forEach((el) =>
+  document.querySelectorAll<HTMLElement>('[data-i]').forEach((el) =>
     el.addEventListener('click', () => { show(+el.dataset.i!); lb.showModal(); }));
   document.getElementById('lb-x')!.addEventListener('click', () => lb.close());
   document.getElementById('lb-n')!.addEventListener('click', () => show(i + 1));

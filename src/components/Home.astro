@@ -62,12 +62,12 @@ const other = lang === 'fa' ? SITE.nameEn : 'مهدیار افسری';
         <h2 class="sec__h rv">{t.latest}</h2>
         <ul class="pjs">
           {PROJECTS.map((p) => (
-            <li class="pj rv">
-              <img class="pj__logo" src={`/projects/logos/${LOGO[p.slug]}`} alt="" width="56" height="56" loading="lazy" />
-              <div class="pj__txt">
+            <li class="pl rv">
+              <img class="pl__logo" src={`/projects/logos/${LOGO[p.slug]}`} alt="" width="56" height="56" loading="lazy" />
+              <div class="pl__txt">
                 <h3>{p.name}</h3>
                 <p>{t.blurb[p.slug]}</p>
-                <a class="pj__go" href={href(lang, `/projects/${p.slug}/`)}>{t.more} <Fragment set:html={arrow} /></a>
+                <a class="pl__go" href={href(lang, `/projects/${p.slug}/`)}>{t.more} <Fragment set:html={arrow} /></a>
               </div>
             </li>
           ))}

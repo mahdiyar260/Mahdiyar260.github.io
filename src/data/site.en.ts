@@ -71,151 +71,173 @@ export const EDUCATION_EN = {
   ],
 };
 
-/** Project pages: captions are in the same order as the pictures in site.ts. */
-export const PAGES_EN: Record<string, {
-  headline: [string, string];
-  highlights: { t: string; d: string }[];
+/** Project pages in English: captions follow the order of the pictures in site.ts. */
+export type PageEn = {
+  duration: string;
+  milestone?: { v: string; t: string };
+  glance: string;
+  facts: { k: string; v: string }[];
+  stack: { k: string; v: string }[];
+  challenges: { t: string; d: string }[];
   caps: string[];
   mobileCaps: string[];
-  facts: { k: string; v: string }[];
-}> = {
+};
+
+export const PAGES_EN: Record<string, PageEn> = {
   fava: {
-    headline: ['A website that sees', 'like a camera'],
-    highlights: [
-      { t: 'An opening in the business’s own language', d: 'The site opens with a camera lens that looks around, blinks and turns into the FAVA logo. In the first few seconds visitors understand this company is about security and images.' },
-      { t: 'Persian and Arabic, automatically', d: 'The language is picked from the visitor’s device: a customer in Iraq sees the site in Arabic right away, and can switch with one button whenever they like.' },
-      { t: 'Real work, without the wait', d: 'There are dozens of project photos and videos, but nothing downloads until the visitor taps a video, so the site opens fast even on mobile data.' },
-      { t: 'Found on Google', d: 'Separate addresses for Persian and Arabic, a sitemap that includes the photos and videos, and structured local-business details for Google.' },
-      { t: 'Easy to update', d: 'To add a photo or video, just drop the file in its folder. Video covers, image sizes and publishing to the host happen automatically.' },
-    ],
-    caps: [
-      'Home page, after the lens opening',
-      'Specialist services',
-      'Smart home',
-      'Smart-home videos and an invitation to the showroom',
-      'Completed projects, by category',
-      'Brands the company works with',
-      'Project photo gallery',
-      'Project videos',
-      'The Arabic version, for customers in Iraq',
-    ],
-    mobileCaps: ['Home', 'Services', 'Projects and brands'],
+    duration: '2 weeks, from scratch to deployment',
+    glance:
+      'The website of FAVA Nashr Novin, a company that installs networks, CCTV, server rooms and smart-building systems. It is a single-page site in Persian and Arabic that shows the company’s services, completed projects, partner brands and a gallery of photos and videos. It opens with a camera lens that looks around and turns into the FAVA logo. All content is managed from one data file and one media folder, and publishing takes a single command.',
     facts: [
-      { k: 'Type', v: 'Company website' },
+      { k: 'Type', v: 'Single-page company website' },
       { k: 'Languages', v: 'Persian and Arabic' },
-      { k: 'Sections', v: 'Services, smart home, projects, brands, gallery, video, contact' },
-      { k: 'Hosting', v: 'Regular hosting, with automatic publishing' },
+      { k: 'Hosting', v: 'cPanel host; ready for Cloudflare' },
     ],
-  },
-  kalano: {
-    headline: ['Your warehouse,', 'always in view'],
-    highlights: [
-      { t: 'Many companies, one system', d: 'Each company signs in with its own code and its data is kept completely apart from the others, ready to sell as a monthly subscription.' },
-      { t: 'Expiry and low-stock alerts', d: 'Items close to their expiry date or running low are flagged automatically, and the batch that expires first is used first.' },
-      { t: 'Goods in and out, live balance', d: 'Every movement is recorded with its date, the person responsible, the reason and the balance after it, and reports export to Excel.' },
-      { t: 'The right access for each employee', d: 'Storekeepers, buyers and accountants each see only their own work, and every action is kept in the activity log.' },
-      { t: 'Persian and English, light and dark', d: 'On phone and computer, in both languages, with a light or dark theme.' },
+    stack: [
+      { k: 'Framework', v: 'Astro 7 with a fully static build and TypeScript; no client framework, minimal JavaScript' },
+      { k: 'Look', v: 'Plain CSS, self-hosted Vazirmatn and JetBrains Mono, animation with SVG and the Web Animations API' },
+      { k: 'Media', v: 'A Node script with sharp and ffmpeg: video covers, size and duration of every file, and a tiny blurred placeholder (LQIP) for every image' },
+      { k: 'SEO', v: 'Sitemap and robots built at build time, hreflang between Persian and Arabic, schema.org structured data (JSON-LD)' },
+      { k: 'Publishing', v: 'A deploy script that uploads only changed files over FTP or cPanel’s own API; a Cloudflare Workers config as an alternative host' },
     ],
-    caps: [
-      'Stock, with the status of each item',
-      'Home page after signing in',
-      'Goods in and out, with the balance on each row',
-      'Expiry and low-stock alerts',
-      'One item and its batches',
-      'Employees and their roles',
-      'Storage locations',
-      'Dark theme',
-      'Home page in the dark theme',
+    challenges: [
+      { t: 'A cinematic opening that doesn’t slow the page', d: 'The lens animation is built with SVG and the Web Animations API, and while it plays every image on the page downloads in the background. Any tap, key or scroll skips it, and with “reduce motion” turned on it plays a short version.' },
+      { t: 'Two right-to-left languages from one source', d: 'Every text lives in one data file in both languages; the Arabic page at /ar/ is built from the same components, and hreflang and the sitemap are generated automatically.' },
+      { t: 'Heavy media on an ordinary host', d: 'Each image shows a few-byte blurred preview until the real one arrives. The smart-home clips play muted and only while on screen, and open full screen with sound on a tap.' },
+      { t: 'Adding content without a developer', d: 'The client just drops a photo or video into a folder; covers and sizes are made at build time and deploy sends only the files that changed.' },
     ],
-    mobileCaps: ['Home', 'Stock'],
-    facts: [
-      { k: 'Type', v: 'Web-based inventory software' },
-      { k: 'Users', v: 'Many companies, each with its own staff' },
-      { k: 'Languages', v: 'Persian and English' },
-      { k: 'Status', v: 'First version ready; accounting in progress' },
-    ],
-  },
-  aimprime: {
-    headline: ['From a brand’s website', 'to a video ad'],
-    highlights: [
-      { t: 'It learns the brand by itself', d: 'Give it the website address: the logo, colours, products and tone of voice are pulled out, and a brand profile is built with a completeness score.' },
-      { t: 'A step-by-step studio', d: 'Product, goal, style, place, presenter, framing, opening, scenario, script and preview. You can go back a step at any time.' },
-      { t: 'Advertising rules, checked', d: 'The scenario is checked before the video is made, so it shows only that product and makes no false claims.' },
-      { t: 'Clear costs', d: 'The cost of a video is shown before it is made, and the usage of every part is recorded for the admin.' },
-      { t: 'Team and access', d: 'Invite members to each brand and decide what each person is allowed to do.' },
-    ],
-    caps: [
-      'Studio: choosing the product to advertise',
-      'Home: brands and the videos made for them',
-      'The brand’s products',
-      'Brand identity and its completeness score',
-      'Step two: reviewing the product to set the video’s goal',
-      'Ad opening patterns, editable',
-      'The brand team',
-    ],
-    mobileCaps: ['Home', 'Studio', 'Brand identity'],
-    facts: [
-      { k: 'Type', v: 'Video ad production system' },
-      { k: 'Output', v: 'Short 15-second videos in different frame sizes' },
-      { k: 'Language', v: 'English' },
-      { k: 'Users', v: 'Many brands, each with its own team' },
-    ],
+    caps: ['Home page', 'Services', 'Smart home with self-playing clips', 'Completed projects', 'Partner brands', 'Photo and video gallery', 'Contact', 'The Arabic version'],
+    mobileCaps: ['Home', 'Services', 'Gallery'],
   },
   mohsen: {
-    headline: ['From the first curtain', 'to the last seat'],
-    highlights: [
-      { t: 'Showcasing the shows', d: 'Poster, cast and crew, time and place. The show currently running sits at the top of the home page.' },
-      { t: 'Booking with a phone number', d: 'No passwords: an SMS code, a choice of showtime, the number of men and women, and one booking code to get in.' },
-      { t: 'Check-in at the door', d: 'Search a booking code or the group leader’s name and check guests in with one tap on a phone. The headcount updates right away.' },
-      { t: 'Numbers for every showtime', d: 'Capacity, bookings, attendance and how full each showtime is, with charts and an Excel export of the guest list.' },
-      { t: 'Audience surveys and comments', d: 'After the show, a survey for the people who came. Comments appear once an admin approves them.' },
-    ],
-    caps: [
-      'Home page with the show now running',
-      'Past shows and about the group',
-      'A show’s page',
-      'Booking: choosing a showtime and the number of guests',
-      'Survey and audience comments',
-      'Admin panel',
-      'Shows, with how full they are and their bookings',
-      'Showtime numbers and charts',
-      'Bookings, with search and filters',
-      'Check-in at the door',
-    ],
-    mobileCaps: ['Home', 'A show', 'Booking', 'Check-in on a phone'],
+    duration: '1 month',
+    milestone: { v: 'More than 1,000 bookings in two weeks', t: 'The first version of this system, “Hamishe Amir”' },
+    glance:
+      'The website of the Mohsen Cultural & Artistic Group, for presenting its plays and booking tickets online. Theatre-goers sign in with their mobile number and an SMS code, choose a showtime and the number of men and women, and get a booking code. The group’s managers run plays, showtimes, bookings, door check-in, surveys and audience comments from one complete admin panel. The first version of this system, “Hamishe Amir”, took more than 1,000 bookings in two weeks; the new one goes well beyond booking and covers the group’s whole workflow.',
     facts: [
-      { k: 'Type', v: 'Show website and ticket booking' },
+      { k: 'Type', v: 'Showcase and ticket booking with an admin panel' },
       { k: 'Users', v: 'Audience and the group’s managers' },
       { k: 'Sign-in', v: 'SMS code, no password' },
-      { k: 'Status', v: 'Coming soon' },
     ],
+    stack: [
+      { k: 'Backend', v: 'FastAPI with SQLAlchemy 2 and PostgreSQL, migrations with Alembic' },
+      { k: 'Frontend', v: 'Next.js 16 and React 19, separate from the API; right-to-left, Jalali calendar with jalaali-js, animation with framer-motion' },
+      { k: 'Auth', v: 'Two separate JWT token types: the audience with a one-time SMS code (the first sign-in is the sign-up), admins with username and password' },
+      { k: 'API design', v: 'Every entity has the same four operations (create, read, update, soft-deactivate); bookings, comments and surveys are nested under each play' },
+      { k: 'Reports', v: 'Showtime fill statistics and charts, and an Excel export of the guest list with openpyxl' },
+    ],
+    challenges: [
+      { t: 'The last seats, never oversold', d: 'When booking, the showtime row is locked in the database (SELECT … FOR UPDATE) so two simultaneous requests can’t both take the last seats. A lock on the user’s row also stops one person from booking twice at the same moment.' },
+      { t: 'The theatre’s real rules', d: 'Booking closes a few hours before the show, changes lock after a set time, each booking has a cap on men and women, and seats can be held for guests; all configurable from the panel.' },
+      { t: 'Fast check-in at the door', d: 'Search a booking code or the group leader’s name and check them in with one tap on a phone; each showtime’s attendance updates instantly.' },
+      { t: 'Surveys only for those who came', d: 'After the show only checked-in guests see the survey: rating, multiple-choice and text questions, with aggregated results in the panel. Comments appear after an admin approves them.' },
+      { t: 'A home page that is always alive', d: 'Only one play is “now showing” at a time and leads the home page; if none is active, fallback content is shown.' },
+    ],
+    caps: ['Home page with the current play', 'A play’s page', 'Booking: showtime and number of guests', 'Past plays and the group', 'Admin panel', 'Plays with fill rate and bookings', 'Showtime statistics and chart', 'Bookings with search and filters', 'Door check-in', 'Setting up the after-show survey', 'Approving audience comments', 'A play’s settings'],
+    mobileCaps: ['Home', 'A play', 'Booking', 'Check-in on a phone'],
+  },
+  aimprime: {
+    duration: '1 month of research and 1 month of development',
+    glance:
+      'A studio that makes short video ads for businesses. You give it a brand’s website; it reads the site and pulls out the logo, colours, products and tone of voice. Then, in an 11-step studio, you choose the product, goal, style, place, presenter and frame, pick one of the suggested openings, and get a 15-second scenario and script. The final plan is sent to a video generation service and you receive the finished video.',
+    facts: [
+      { k: 'Output', v: '15-second video in six aspect ratios' },
+      { k: 'Users', v: 'Many brands, each with its own team' },
+      { k: 'Interface', v: 'English' },
+    ],
+    stack: [
+      { k: 'Backend', v: 'FastAPI, SQLAlchemy 2, PostgreSQL 16 and Alembic' },
+      { k: 'Frontend', v: 'Next.js 16, React 19, Tailwind 4 and Radix UI with the Outfit font; warm cream light theme and navy dark theme' },
+      { k: 'AI', v: 'A provider-agnostic layer for any OpenAI-compatible API and Anthropic; a separate model per task, with editable prices' },
+      { k: 'Background jobs', v: 'A job queue on PostgreSQL itself with FOR UPDATE SKIP LOCKED and a separate worker' },
+      { k: 'Video', v: 'Higgsfield connected over OAuth, with encrypted credentials refreshed automatically' },
+      { k: 'Storage & deploy', v: 'Cloudflare R2 (S3-compatible) for images and videos; one Docker image for API and web' },
+    ],
+    challenges: [
+      { t: 'Safely reading any brand’s website', d: 'The crawler respects robots.txt and sitemaps and is SSRF-safe (it never opens internal network addresses). Shopify and WooCommerce catalogues and schema.org data are read directly; only unstructured text goes to the language model. The result is a draft that is saved only after the user confirms it.' },
+      { t: 'Reliable structured output from models', d: 'Every model answer is validated against a Pydantic schema; if it is wrong, the errors go back to the model to fix. For models without JSON Schema support, the schema is placed in the prompt itself.' },
+      { t: 'Ad rules enforced in code', d: 'Beat timing, the number of places and people, line length and showing only the chosen product are checked in code and fixed automatically; admins edit the rules from the panel.' },
+      { t: 'Resumable video generation', d: 'Generation uses an idempotency key, a stored job id and streaming download to R2; if the server restarts mid-way it carries on from there and nothing is charged twice.' },
+      { t: 'Transparent cost', d: 'Token use and the cost of every model call are recorded per model, user and brand, and an estimated cost is shown before a video is made.' },
+      { t: 'Access without fixed roles', d: 'Permissions are granted directly at site and brand level, with ready presets and a rule that no one can give others more access than they have.' },
+    ],
+    caps: ['Studio: choosing the ad’s opening', 'The brand’s products, read from its website', 'Step one: the product', 'Step two: how the system reads the product, and the video’s goal', 'Choosing the frame', 'The 15-second scenario, beat by beat', 'Voice-over and on-screen text, with length checks', 'Brand identity and its completeness score', 'The brand’s video projects', 'Creating a brand from its website address', 'Admin: model usage and cost', 'Admin: ad opening templates', 'Admin: scenario rules', 'Admin: language models and prices'],
+    mobileCaps: ['Brand identity', 'Products'],
+  },
+  kalano: {
+    duration: '2 months, and still in development',
+    glance:
+      'Inventory and purchasing software for businesses that keep stock; built first for cafés, restaurants and bakeries, and general enough for any shop or workshop. It handles items, batches and expiry dates, stock documents, stock counts, purchase invoices, supplier accounts and stock value, and hands balanced accounting vouchers to the business’s accounting software. Many businesses work on one platform with fully separate data. Kandoo is my own product, and its development continues.',
+    facts: [
+      { k: 'Users', v: 'Many businesses, each with its own staff and roles' },
+      { k: 'Languages', v: 'Persian and English, Jalali calendar' },
+      { k: 'Look', v: 'Light and dark, mobile and desktop' },
+    ],
+    stack: [
+      { k: 'Backend', v: 'FastAPI, SQLAlchemy 2, PostgreSQL 16 with Row-Level Security, Alembic; APScheduler for scheduled work' },
+      { k: 'Frontend', v: 'Next.js 16 and React 19, next-intl for Persian and English, react-hook-form with zod, Radix UI and framer-motion' },
+      { k: 'Export & print', v: 'Excel and CSV with openpyxl, Persian PDF printing with reportlab and arabic-reshaper' },
+      { k: 'Quality', v: 'Automated tests on a real PostgreSQL, an activity log for everything' },
+      { k: 'Deploy', v: 'Docker Compose' },
+    ],
+    challenges: [
+      { t: 'Tenant isolation in two layers', d: 'Every query is limited to the current business by an ORM filter, and PostgreSQL enforces the same with Row-Level Security; even a bug in the code can’t reach another business’s data.' },
+      { t: 'Stock changes only through documents', d: 'Receipts, issues, transfers, returns, waste and adjustments, with gap-free numbering per document type and fiscal year; draft, posted and voided. Voiding records the exact reverse, so history is never rewritten.' },
+      { t: 'Correct cost of goods', d: 'Moving average or FIFO with cost layers, landed-cost allocation on receipts, discounts and VAT; the rial kardex and stock value at any date are rebuilt from movements.' },
+      { t: 'Handing over to accounting', d: 'Account mapping and balanced vouchers per event or per day or month, exported in the accounting software’s own column layout (Jalali dates, rial or toman); each event is exported once and can be undone.' },
+      { t: 'Fine-grained access and counting on a phone', d: 'Editable roles and per-member permissions with anti-escalation rules. Blind stock counts on a phone with barcode jump, and variance approval into an adjustment document.' },
+    ],
+    caps: ['Business dashboard', 'Items with stock and status', 'One item in detail', 'A receipt with landed-cost allocation', 'Stock count and variances', 'Purchase invoice', 'Supplier accounts', 'Profit and loss report', 'Stock value', 'Reports', 'Sales', 'Members and roles', 'Expiry and low-stock alerts', 'Dark theme'],
+    mobileCaps: ['Dashboard', 'Items', 'Stock count'],
   },
   viralizer: {
-    headline: ['The video goes live,', 'the system keeps watch'],
-    highlights: [
-      { t: 'From a folder to YouTube', d: 'Put the video in Google Drive: the title, description, hashtags and several thumbnails are prepared, and once you approve it is published at the right time.' },
-      { t: 'Thumbnails from real frames', d: 'Several options from the video’s best frames, with a headline in the channel’s font. You pick one.' },
-      { t: 'Reports on days 2, 7, 14 and 30', d: 'Click-through rate, viewer retention and the moments where viewers leave, compared with the best videos in the same niche.' },
-      { t: 'New title and thumbnail ideas', d: 'If a video’s packaging is weak, a new version is suggested. Nothing changes on YouTube until you approve it.' },
-      { t: 'Before and after every change', d: 'The effect of each change is shown with daily views, so it’s clear what actually worked.' },
-    ],
-    caps: [
-      'Viewer retention, the drop-off moment and suggestions',
-      'Overview of channels and jobs',
-      'One video: current title and suggested title',
-      'Choosing a thumbnail before publishing',
-      'Results for every video',
-      'Day-30 report',
-      'Publishing sheet',
-      'Connected channels',
-      'Schedule of automatic jobs',
-    ],
-    mobileCaps: ['Videos', 'One video'],
+    duration: '2 months, with a pause',
+    glance:
+      'A system for growing a YouTube channel that both researches and publishes. It finds and scores the successful videos of a niche; it picks up a new video from Google Drive, writes the title and description, makes thumbnails and, once approved, publishes it on YouTube. Then on days 2, 7, 14 and 30 it reads YouTube’s analytics, finds the moments viewers leave, compares them with the niche’s top videos, and suggests a new title and thumbnail when needed.',
     facts: [
-      { k: 'Type', v: 'YouTube publishing and analytics system' },
-      { k: 'Connects to', v: 'YouTube, Google Drive and Google Sheets' },
-      { k: 'Language', v: 'English' },
-      { k: 'Automatic jobs', v: 'Publishing, reports and nightly backups' },
+      { k: 'Connections', v: 'YouTube, Google Drive, Google Sheets and Gemini' },
+      { k: 'Interface', v: 'English' },
+      { k: 'Automatic work', v: 'Publishing, analysis, reports and backups' },
     ],
+    stack: [
+      { k: 'Backend', v: 'Python, FastAPI, SQLAlchemy, PostgreSQL (Supabase) and Alembic' },
+      { k: 'Background jobs', v: 'Celery and Redis with three queues (publish, research, maintenance) and a beat timetable; Flower for monitoring' },
+      { k: 'AI & images', v: 'Gemini behind a provider-agnostic interface; images with Gemini or OpenAI; ffmpeg and Pillow for frames and thumbnail headlines' },
+      { k: 'Interfaces', v: 'YouTube Data and Analytics, Drive and Sheets; a Next.js and TypeScript panel as a static export served by the API, and the yv command line' },
+      { k: 'Deploy', v: 'One Docker container with API, worker and panel; on Render or a VPS' },
+    ],
+    challenges: [
+      { t: 'YouTube’s limited API quota', d: 'The client counts the cost of every request and keeps a reserve for uploads. Trusted channels are scanned through their uploads list (1 unit) instead of a 100-unit search, and a time window is never searched twice.' },
+      { t: 'A viral score you can explain', d: 'An absolute score from score curves defined in JSON (65% views, 35% satisfaction), with Wilson-bounded rates for small numbers and a per-video breakdown.' },
+      { t: 'Finding the moment viewers leave', d: 'The YouTube Analytics retention curve is checked at every checkpoint; drops above a threshold are found, and Gemini compares that moment in our video with the niche’s top videos and writes the likely reason and a fix.' },
+      { t: 'Nothing changes without approval', d: 'Suggested titles, descriptions and thumbnails are approved or rejected one by one. The effect of each change is shown with daily views 14 days before and after, with a note that small numbers don’t prove a cause.' },
+      { t: 'Security and resilience', d: 'Each channel’s OAuth tokens are stored encrypted, uploads resume after a crash, duplicate files are detected by hash, and logs redact sensitive data.' },
+    ],
+    caps: ['Audience retention, drop-offs and findings', 'Channel overview and automatic work', 'Videos, from the Drive folder to YouTube', 'Views before and after a new title and thumbnail', 'Day-30 report with comparison and lessons', 'Book suggestions for the next episodes, with copyright status', 'The reference channel’s description pattern', 'A video’s packaging', 'Task queue and timetable', 'Connected channel and project', 'User activity log'],
+    mobileCaps: ['Overview', 'A video', 'Results'],
+  },
+  rowzeh: {
+    duration: 'In development; about a month to go',
+    glance:
+      'A website for presenting and arranging online sessions with a religious speaker. Visitors browse talks and the gallery, choose a free time in the calendar and send a session request. Each request continues as a ticket-style conversation, and once accepted a Google Meet link is created. The admin sees and answers requests from both the panel and a Telegram bot. The project is still being built.',
+    facts: [
+      { k: 'Audience', v: 'Inside and outside Iran' },
+      { k: 'Time', v: 'The user’s local time next to Iran time' },
+      { k: 'Status', v: 'In development' },
+    ],
+    stack: [
+      { k: 'Backend', v: 'FastAPI, SQLAlchemy 2, PostgreSQL 16 and Alembic; a typer command line' },
+      { k: 'Frontend', v: 'Next.js 16 with next-intl and Tailwind 4; Vazirmatn, Noto Nastaliq and Amiri fonts' },
+      { k: 'Integrations', v: 'An admin Telegram bot, Google Meet over OAuth, a job queue and worker for reminders and a daily digest' },
+      { k: 'Tests & deploy', v: 'pytest on a real PostgreSQL, GitHub Actions and Docker' },
+    ],
+    challenges: [
+      { t: 'Booking without clashes', d: 'When a request is made, that time’s row is locked in the database and each time has at most one active request; each user also has a cap on open requests.' },
+      { t: 'An audience in every time zone', d: 'All times are stored in UTC and shown in the user’s local time and Iran time; the Gregorian calendar is used outside Iran.' },
+      { t: 'Developing without outside services', d: 'The Telegram and Google clients have test versions, so everything runs and is tested without a VPN or keys.' },
+      { t: 'Visual identity', d: 'A geometric pattern, a mihrab-shaped frame and an inscription under the header, with Nastaliq calligraphy.' },
+    ],
+    caps: ['Home page', 'Calendar of free times', 'Admin panel', 'Setting free times', 'A request and its conversation'],
+    mobileCaps: ['Home', 'Booking'],
   },
 };

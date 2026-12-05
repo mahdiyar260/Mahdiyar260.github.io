@@ -84,17 +84,17 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ---------- projects: a plain list, no cards ---------- */
 .pjs { list-style: none; max-width: 720px; margin-inline: auto; }
-.pj { display: flex; gap: 20px; align-items: center; padding-block: clamp(30px, 6vw, 52px); position: relative; }
-.pj + .pj::before { content: ""; position: absolute; top: 0; inset-inline: 0; margin-inline: auto; width: 44px; height: 1px; background: var(--line); }
-.pj__logo { width: 56px; height: 56px; object-fit: contain; flex: none; border-radius: 12px; }
-.pj h3 { font-size: 20px; font-weight: 800; line-height: 1.4; }
-.pj p { color: var(--muted); font-size: 15.5px; margin-top: 2px; }
-.pj__go { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--accent); }
-.pj__go svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .4s var(--ease); }
-.pj__go:hover svg { transform: translateX(-4px); }
-[dir='ltr'] .pj__go svg { transform: scaleX(-1); }
-[dir='ltr'] .pj__go:hover svg { transform: scaleX(-1) translateX(-4px); }
-@media (max-width: 480px) { .pj { gap: 14px; } .pj__logo { width: 46px; height: 46px; } }
+.pl { display: flex; gap: 20px; align-items: center; padding-block: clamp(30px, 6vw, 52px); position: relative; }
+.pl + .pl::before { content: ""; position: absolute; top: 0; inset-inline: 0; margin-inline: auto; width: 44px; height: 1px; background: var(--line); }
+.pl__logo { width: 56px; height: 56px; object-fit: contain; flex: none; border-radius: 12px; }
+.pl h3 { font-size: 20px; font-weight: 800; line-height: 1.4; }
+.pl p { color: var(--muted); font-size: 15.5px; margin-top: 2px; }
+.pl__go { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--accent); }
+.pl__go svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .4s var(--ease); }
+.pl__go:hover svg { transform: translateX(-4px); }
+[dir='ltr'] .pl__go svg { transform: scaleX(-1); }
+[dir='ltr'] .pl__go:hover svg { transform: scaleX(-1) translateX(-4px); }
+@media (max-width: 480px) { .pl { gap: 14px; } .pl__logo { width: 46px; height: 46px; } }
 
 /* ---------- first steps: three pictures, zigzag, each over the last ---------- */
 .zig { display: grid; max-width: 920px; margin-inline: auto; }
