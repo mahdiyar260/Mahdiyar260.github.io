@@ -3,13 +3,30 @@ import '@fontsource-variable/vazirmatn';
 import '@fontsource/jetbrains-mono/400.css';
 import '../styles/global.css';
 import { content, href, type Lang } from '../data/i18n';
+import { SITE as SITE_FA, CONTACTS } from '../data/site';
 
 interface Props { title?: string; description?: string; intro?: boolean; themeColor?: string; lang?: Lang; alt?: string }
 const { lang = 'fa', alt } = Astro.props;
 const { t, SITE } = content(lang);
 const { title, description = SITE.description, intro = false, themeColor = '#ffffff' } = Astro.props;
 const other = t.switchTo;
-const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | ${SITE.title}`;
+// Both spellings of the name go in the home title, so a search for either finds the site.
+const otherName = lang === 'fa' ? SITE_FA.nameEn : SITE_FA.name;
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} (${otherName}) | ${SITE.title}`;
+const ogImage = new URL('/og-v2.jpg', SITE.url).href;
+const home = new URL(lang === 'fa' ? '/' : '/en/', SITE.url).href;
+// Structured data: who the site is about, under both names.
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Person', '@id': `${SITE.url}/#person`, name: SITE.name, alternateName: [otherName, 'mahdiyar260'],
+      url: home, image: new URL('/profile-cut.webp', SITE.url).href, jobTitle: SITE.title,
+      alumniOf: { '@type': 'CollegeOrUniversity', name: lang === 'fa' ? 'دانشگاه تهران' : 'University of Tehran' },
+      sameAs: CONTACTS.filter((c) => /^https:/.test(c.href) && !c.href.includes('wa.me')).map((c) => c.href) },
+    { '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.name, alternateName: [otherName], url: home,
+      inLanguage: lang, publisher: { '@id': `${SITE.url}/#person` } },
+  ],
+};
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 ---
 <!doctype html>
@@ -25,18 +42,26 @@ const canonical = new URL(Astro.url.pathname, SITE.url).href;
   {alt && <link rel="alternate" hreflang={lang} href={canonical} />}
   {alt && <link rel="alternate" hreflang={other} href={new URL(alt, SITE.url).href} />}
   {alt && <link rel="alternate" hreflang="x-default" href={new URL(lang === 'fa' ? Astro.url.pathname : alt, SITE.url).href} />}
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE.name} />
   <meta property="og:locale" content={t.locale} />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
-  <meta property="og:image" content={new URL('/og-v2.jpg', SITE.url).href} />
+  <meta property="og:image" content={ogImage} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Mahdiyar Afsari, Software Engineer" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content={new URL('/og-v2.jpg', SITE.url).href} />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   <script is:inline define:vars={{ intro }}>
     // Before first paint: saved theme, and whether the opening plays (once per visit).
     try {
