@@ -22,11 +22,15 @@ const host = p.url?.replace(/^https?:\/\//, '');
 const idx = PROJECTS.findIndex((x) => x.slug === p.slug);
 const next = PROJECTS[(idx + 1) % PROJECTS.length];
 const vars = `--bg-c:${p.theme.bg};--ink-c:${p.theme.ink};--acc-c:${p.theme.accent};--soft-c:${p.theme.soft}`;
-const lead = pg.shots[0];
-const rest = pg.shots.slice(1);
-// every picture, desktop then mobile, in the order the lightbox steps through them
-const all = [...pg.shots, ...pg.mobile.map((s) => ({ ...s, cap: t.onMobile(s.cap) }))];
-const quote = !pg.own && pg.testimonial;
+// the same pages on desktop and on mobile; the project's main view comes first
+const pic = (f: string, cap: string, m: boolean) => ({ src: `/projects/${p.slug}/${m ? 'm-' : ''}${f}.webp`, cap, m });
+const desk = pg.gallery.map(([f, c]) => pic(f, c, false));
+const mob = pg.noMobile ? [] : pg.gallery.map(([f, c]) => pic(f, c, true));
+const views = (pg.primary === 'mobile' ? [mob, desk] : [desk, mob]).filter((v) => v.length);
+const lead = views[0][0];
+// every picture in the order the lightbox steps through them
+const all = views.flat().map((s) => ({ src: s.src, cap: s.m ? t.onMobile(s.cap) : s.cap }));
+const quote = pg.testimonial;
 ---
 <Base title={p.name} description={p.summary} themeColor={p.theme.bg} lang={lang} alt={href(t.switchTo, `/projects/${p.slug}/`)}>
   {pg.intro && (
@@ -78,7 +82,7 @@ const quote = !pg.own && pg.testimonial;
         </div>
         <dl class="pj__meta">
           <div><dt>{t.role}</dt><dd>{t.roleV}<small>{t.roleNote}</small></dd></div>
-          <div><dt>{t.duration}</dt><dd>{pg.duration}{pg.own && <small>{t.ownProduct}</small>}</dd></div>
+          <div><dt>{t.duration}</dt><dd>{pg.duration}</dd></div>
           <div><dt>{t.status}</dt><dd>{p.url ? <span class="pj__on">{t.liveNow}</span> : p.status}</dd></div>
         </dl>
       </section>
@@ -86,19 +90,15 @@ const quote = !pg.own && pg.testimonial;
       <!-- 1. at a glance -->
       <section class="pj__sec" aria-labelledby="h-glance">
         <h2 class="pj__h" id="h-glance"><b class="ltr">01</b>{t.glance}</h2>
-        <div class="pj__glance">
+        <div class:list={['pj__glance', lead.m && 'pj__glance--m']}>
           <div class="pj__gtxt">
             <p class="pj__lede">{pg.glance}</p>
-            {pg.milestone && (
-              <p class="pj__mile"><strong>{pg.milestone.v}</strong><span>{pg.milestone.t}</span></p>
-            )}
             <dl class="pj__facts">
               {pg.facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}
             </dl>
           </div>
-          <figure class="shot pj__lead" data-i="0">
-            <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span class="ltr">{host ?? p.nameEn}</span></div>
-            <img src={lead.src} alt={lead.cap} width="1440" height="900" />
+          <figure class:list={['shot pj__lead', lead.m && 'shot--m']} data-i="0">
+            <span class="shot__img"><img src={lead.src} alt={lead.m ? t.onMobile(lead.cap) : lead.cap} width={lead.m ? 390 : 1440} height={lead.m ? 844 : 900} /></span>
             <figcaption>{lead.cap}</figcaption>
           </figure>
         </div>
@@ -129,28 +129,19 @@ const quote = !pg.own && pg.testimonial;
       <section class="pj__sec" aria-labelledby="h-gal">
         <h2 class="pj__h" id="h-gal"><b class="ltr">03</b>{t.gallery}</h2>
         {pg.sample && <p class="pj__note">{t.sample}</p>}
-        <div class="pj__gal">
-          {rest.map((s, i) => (
-            <figure class="shot" data-i={i + 1}>
-              <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span class="ltr">{host ?? p.nameEn}</span></div>
-              <img src={s.src} alt={s.cap} width="1440" height="900" loading="lazy" />
-              <figcaption>{s.cap}</figcaption>
-            </figure>
-          ))}
-        </div>
-        {pg.mobile.length > 0 && (
+        {views.map((v, k) => (
           <>
-            <h3 class="pj__sub pj__sub--m">{t.mobile}</h3>
-            <div class="pj__phones">
-              {pg.mobile.map((s, i) => (
-                <figure class="phone shot--m" data-i={pg.shots.length + i}>
-                  <img src={s.src} alt={t.onMobile(s.cap)} width="390" height="844" loading="lazy" />
+            {!pg.noMobile && <h3 class="pj__sub pj__sub--v">{v[0].m ? t.mobile : t.desktop}</h3>}
+            <div class:list={['pj__gal', v[0].m && 'pj__gal--m']}>
+              {v.map((s, i) => (
+                <figure class:list={['shot', s.m && 'shot--m']} data-i={(k ? views[0].length : 0) + i}>
+                  <span class="shot__img"><img src={s.src} alt={s.m ? t.onMobile(s.cap) : s.cap} width={s.m ? 390 : 1440} height={s.m ? 844 : 900} loading="lazy" /></span>
                   <figcaption>{s.cap}</figcaption>
                 </figure>
               ))}
             </div>
           </>
-        )}
+        ))}
       </section>
 
       <!-- the client's words: shown only once they are written in site.ts (testimonial) -->
@@ -165,7 +156,6 @@ const quote = !pg.own && pg.testimonial;
       )}
 
       <section class="pj__end">
-        <p>{t.madeBy[0]}<b>{SITE.name}</b>{t.madeBy[1]}</p>
         <div class="pj__cta">
           <a class="pj__btn" href={href(lang, '/#contact')}>{t.order}</a>
           <a class="pj__btn pj__btn--ghost" href={href(lang, `/projects/${next.slug}/`)}>{t.next} {next.name}</a>
@@ -233,14 +223,13 @@ const quote = !pg.own && pg.testimonial;
   .pj__h { font-family: var(--fh); display: flex; align-items: baseline; gap: 14px; font-size: clamp(28px, 4.2vw, 46px); font-weight: 900; line-height: 1.3; margin-bottom: 30px; }
   .pj__h b { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 400; color: var(--acc-c); letter-spacing: .1em; }
   .pj__sub { font-size: 19px; font-weight: 800; margin-bottom: 16px; }
-  .pj__sub--m { margin-top: 52px; }
+  .pj__sub--v { margin: 44px 0 18px; }
+  .pj__note + .pj__sub--v { margin-top: 0; }
   .pj__note { opacity: .65; font-size: 14px; margin: -14px 0 26px; max-width: 52em; }
 
   .pj__glance { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 52px); align-items: start; }
   .pj__lede { font-size: clamp(16px, 1.4vw, 18px); line-height: 2.05; }
-  .pj__mile { margin-top: 22px; padding: 16px 20px; border-radius: var(--r); background: var(--card); border: 1px solid var(--line-c); border-inline-start: 4px solid var(--acc-c); display: grid; gap: 2px; }
-  .pj__mile strong { font-size: clamp(18px, 2vw, 22px); font-weight: 900; color: var(--acc-c); }
-  .pj__mile span { font-size: 14px; opacity: .75; }
+  .pj__glance--m { grid-template-columns: minmax(0, 1fr) min(300px, 34%); }
   .pj__facts { margin-top: 22px; display: grid; gap: 0; border-top: 1px solid var(--line-c); }
   .pj__facts div { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line-c); font-size: 15px; }
   .pj__facts dt { opacity: .6; }
@@ -258,19 +247,19 @@ const quote = !pg.own && pg.testimonial;
   .pj__ch h4 { font-size: 17px; font-weight: 800; }
   .pj__ch p { font-size: 15px; line-height: 1.9; opacity: .82; margin-top: 4px; }
 
-  .shot { position: relative; border-radius: var(--r); overflow: hidden; background: var(--soft-c); cursor: zoom-in;
+  /* pictures: rounded corners only, no window or phone frame */
+  .shot { cursor: zoom-in; }
+  .shot__img { position: relative; display: block; border-radius: var(--r); overflow: hidden; background: var(--soft-c);
     box-shadow: 0 30px 70px -34px rgba(0,0,0,.55); border: 1px solid var(--line-c); transition: transform .5s cubic-bezier(.16,1,.3,1); }
-  .shot:hover { transform: translateY(-4px); }
-  .shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
-  .shot__bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: color-mix(in srgb, var(--soft-c) 70%, var(--bg-c)); direction: ltr; }
-  .shot__bar i { width: 9px; height: 9px; border-radius: 50%; background: color-mix(in srgb, var(--ink-c) 25%, transparent); }
-  .shot__bar span { margin-inline: auto; font-size: 11px; opacity: .6; padding: 2px 14px; border-radius: 99px; background: color-mix(in srgb, var(--ink-c) 8%, transparent); }
-  .shot figcaption { padding: 11px 16px; font-size: 14px; opacity: .85; background: color-mix(in srgb, var(--bg-c) 60%, var(--soft-c)); }
-  .pj__gal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-  .pj__phones { display: flex; gap: 22px; overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x mandatory; }
-  .phone { flex: 0 0 min(240px, 66vw); scroll-snap-align: start; cursor: zoom-in; }
-  .phone img { border-radius: 30px; border: 8px solid #0b0b0d; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); width: 100%; height: auto; }
-  .phone figcaption { text-align: center; font-size: 14px; opacity: .75; margin-top: 10px; }
+  .shot:hover .shot__img { transform: translateY(-4px); }
+  .shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+  .shot--m .shot__img { border-radius: 26px; }
+  .shot--m img { aspect-ratio: 390 / 844; }
+  .shot figcaption { padding: 12px 4px 0; font-size: 14px; opacity: .8; }
+  .shot--m figcaption { text-align: center; }
+  .pj__gal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 22px; }
+  .pj__gal--m { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px 16px; }
+  .pj__gal--m figcaption { font-size: 13px; }
 
   .pj__quote { padding: clamp(24px, 4vw, 40px); border-radius: var(--r); background: var(--card); border: 1px solid var(--line-c); display: grid; gap: 18px; max-width: 52em; }
   .pj__quote blockquote { font-size: clamp(17px, 1.8vw, 21px); line-height: 2; }
@@ -297,12 +286,15 @@ const quote = !pg.own && pg.testimonial;
   [dir='ltr'] .lb__prev { right: auto; left: 18px; } [dir='ltr'] .lb__next { left: auto; right: 18px; }
 
   @media (max-width: 900px) {
-    .pj__glance, .pj__tech { grid-template-columns: 1fr; }
+    .pj__glance, .pj__glance--m, .pj__tech { grid-template-columns: 1fr; }
+    .pj__gal--m { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pj__glance--m .pj__lead { width: min(300px, 78vw); justify-self: center; }
   }
   @media (max-width: 640px) {
     .pj__meta { grid-template-columns: 1fr; }
     .pj__meta div + div { padding-inline-start: 0; border-inline-start: 0; border-top: 1px solid var(--line-c); }
     .pj__gal { grid-template-columns: 1fr; }
+    .pj__gal--m { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
     .pj__host { display: none; }
   }
 
@@ -317,25 +309,22 @@ const quote = !pg.own && pg.testimonial;
   [data-skin='fava'] .pj__kind::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--acc-c); margin-inline-end: 8px; animation: rec 1.6s infinite; }
   @keyframes rec { 50% { opacity: .2; } }
   [data-skin='fava'] .pj__btn:not(.pj__btn--ghost) { color: #041012; }
-  [data-skin='fava'] .shot::before, [data-skin='fava'] .shot::after { content: ''; position: absolute; width: 22px; height: 22px; border: 2px solid var(--acc-c); z-index: 2; pointer-events: none; }
-  [data-skin='fava'] .shot::before { top: 42px; right: 8px; border-left: 0; border-bottom: 0; }
-  [data-skin='fava'] .shot::after { bottom: 52px; left: 8px; border-right: 0; border-top: 0; }
+  [data-skin='fava'] .shot__img::before, [data-skin='fava'] .shot__img::after { content: ''; position: absolute; width: 22px; height: 22px; border: 2px solid var(--acc-c); z-index: 2; pointer-events: none; }
+  [data-skin='fava'] .shot__img::before { top: 10px; right: 10px; border-left: 0; border-bottom: 0; border-top-right-radius: 6px; }
+  [data-skin='fava'] .shot__img::after { bottom: 10px; left: 10px; border-right: 0; border-top: 0; border-bottom-left-radius: 6px; }
 
   /* ---------- Mohsen: dark stage with the warm light of a poster, azure brand; Vazirmatn ---------- */
   [data-skin='mohsen'] { --card: #121a2a; --line-c: #22304a; --r: 18px; }
   [data-skin='mohsen'] .pj__bg { background: radial-gradient(70% 45% at 80% 0%, rgba(150,92,52,.35), transparent 70%), radial-gradient(60% 40% at 10% 10%, rgba(42,134,242,.16), transparent 70%), #0b0f1a; }
   [data-skin='mohsen'] .pj__btn:not(.pj__btn--ghost) { background: #2a86f2; color: #fff; box-shadow: 0 12px 30px -14px #2a86f2; }
   [data-skin='mohsen'] .pj__btn--ghost { border-color: #2b3954; }
-  [data-skin='mohsen'] .pj__mile { background: linear-gradient(90deg, rgba(42,134,242,.16), rgba(150,92,52,.14)); border-color: #2a3c5c; border-inline-start-color: #2a86f2; }
-  [data-skin='mohsen'] .pj__mile strong { color: #7fb8ff; }
 
   /* ---------- aimprime: warm cream, calm purple, soft round cards; Outfit ---------- */
   [data-skin='aimprime'] { --f: 'Outfit Variable', 'Vazirmatn Variable', sans-serif; --card: #fffdf9; --line-c: #e9dfd2; --r: 26px; }
   [data-skin='aimprime'] .pj__bg { background: radial-gradient(60% 50% at 50% 0%, rgba(157,0,255,.10), transparent 70%), #f6f1ea; }
-  [data-skin='aimprime'] h1, [data-skin='aimprime'] .pj__mile strong { background: linear-gradient(90deg, #4a00ff, #9d00ff 55%, #ff00f0); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; }
+  [data-skin='aimprime'] h1 { background: linear-gradient(90deg, #4a00ff, #9d00ff 55%, #ff00f0); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; }
   [data-skin='aimprime'] .pj__ch li, [data-skin='aimprime'] .pj__stack { box-shadow: 0 20px 40px -32px rgba(80,50,30,.4); }
-  [data-skin='aimprime'] .shot { background: #fffdf9; box-shadow: 0 30px 60px -38px rgba(80,50,30,.5); }
-  [data-skin='aimprime'] .shot__bar { background: #efe7dc; }
+  [data-skin='aimprime'] .shot__img { background: #fffdf9; box-shadow: 0 30px 60px -38px rgba(80,50,30,.5); }
   [data-skin='aimprime'] .pj__btn:not(.pj__btn--ghost) { background: #6d28d9; color: #fff; box-shadow: 0 10px 24px -12px #6d28d9; }
 
   /* ---------- Kandoo: clean light dashboard, deep navy; Inter + Vazirmatn ---------- */
@@ -354,8 +343,7 @@ const quote = !pg.own && pg.testimonial;
   [data-skin='kalano'] .pj__btn { border-radius: 10px; }
   [data-skin='kalano'] .pj__btn:not(.pj__btn--ghost) { color: #fff; }
   [data-skin='kalano'] .pj__ch li { border-inline-start: 4px solid var(--acc-c); box-shadow: 0 1px 2px rgba(17,22,31,.05); }
-  [data-skin='kalano'] .shot { background: #fff; box-shadow: 0 20px 50px -30px rgba(17,22,31,.4); }
-  [data-skin='kalano'] .shot__bar { background: #eef1f6; }
+  [data-skin='kalano'] .shot__img { background: #fff; box-shadow: 0 20px 50px -30px rgba(17,22,31,.4); }
 
   /* ---------- yv-tools: light admin panel, blue; system / Inter ---------- */
   [data-skin='viralizer'] { --f: 'Inter Variable', system-ui, 'Vazirmatn Variable', sans-serif; --card: #fff; --line-c: #e3e6eb; --r: 12px; }
@@ -364,8 +352,7 @@ const quote = !pg.own && pg.testimonial;
   [data-skin='viralizer'] .pj__btn:not(.pj__btn--ghost) { color: #fff; }
   [data-skin='viralizer'] .pj__ch li:nth-child(3) { border-inline-start: 4px solid #e03131; }
   [data-skin='viralizer'] .pj__ch li:nth-child(4) { border-inline-start: 4px solid #f2a541; }
-  [data-skin='viralizer'] .shot { background: #fff; box-shadow: 0 16px 40px -28px rgba(26,29,35,.35); }
-  [data-skin='viralizer'] .shot__bar { background: #eceef2; }
+  [data-skin='viralizer'] .shot__img { background: #fff; box-shadow: 0 16px 40px -28px rgba(26,29,35,.35); }
 
   /* ---------- Rowzeh: ivory and deep green, gold, Nastaliq headings ---------- */
   [data-skin='rowzeh'] { --fh: 'Noto Nastaliq Urdu', 'Vazirmatn Variable', serif; --card: #fffdf6; --line-c: #e6dcc0; --r: 14px; }

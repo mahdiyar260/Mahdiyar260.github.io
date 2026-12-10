@@ -121,9 +121,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .course li { font-size: 14.5px; line-height: 1.9; }
 [dir='rtl'] .course__sub { text-align: right; }
 .skills { max-width: 720px; margin-inline: auto; }
-.skills h3 { font-size: 15px; color: var(--muted); font-weight: 600; margin-bottom: 12px; }
+.skills h3 { text-align: center; font-size: 15px; color: var(--muted); font-weight: 600; margin-bottom: 12px; }
 .skills h3 + .chips { margin-bottom: 28px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .chip { direction: ltr; unicode-bidi: isolate; font-size: 14px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
 .chips--strong .chip { background: var(--accent-soft); color: var(--accent-strong); border-color: transparent; font-weight: 600; }
 
@@ -134,8 +134,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .ct { display: grid; place-items: center; aspect-ratio: 1; color: var(--accent); border-radius: 18px; transition: transform .4s var(--ease), color .2s, background .2s; }
 .ct:hover { transform: translateY(-3px); color: var(--accent-strong); background: var(--accent-soft); }
 .ct svg { width: 34px; height: 34px; }
-.mk { position: relative; width: 34px; height: 34px; background: var(--accent-soft); -webkit-mask: var(--o) center / contain no-repeat; mask: var(--o) center / contain no-repeat; }
-.mk i { position: absolute; inset: 0; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+.mk { display: block; width: 26px; height: 26px; background: currentColor; -webkit-mask: url(/projects/logos/eitaa.png) center / contain no-repeat; mask: url(/projects/logos/eitaa.png) center / contain no-repeat; }
 .foot { padding: 28px 16px 32px; text-align: center; display: grid; gap: 0; font-size: 15px; border-top: 1px solid var(--line); margin-top: 40px; }
 .foot span { color: var(--muted); font-size: 14px; }
 

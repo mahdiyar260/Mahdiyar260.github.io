@@ -37,12 +37,12 @@ const UI = {
     // project pages
     back: (n: string) => `نمونه‌کارهای ${n}`, live: 'مشاهده در وب', replay: 'پخش دوباره‌ی ورودی',
     glance: 'در یک نگاه', tech: 'توضیح فنی', gallery: 'گالری تصاویر', stack: 'استک', challenges: 'چالش‌ها و راه‌حل‌ها',
-    role: 'نقش', roleV: 'توسعه‌دهنده‌ی فول‌استک', roleNote: 'به‌تنهایی، از صفر تا دیپلوی', duration: 'مدت', status: 'وضعیت',
-    ownProduct: 'محصول شخصی، بدون کارفرما', liveNow: 'آنلاین', testimonial: 'نظر کارفرما', desktop: 'روی دسکتاپ',
+    role: 'نقش', roleV: 'توسعه‌دهنده‌ی فول‌استک', roleNote: 'از صفر تا دیپلوی', duration: 'مدت', status: 'وضعیت',
+    liveNow: 'آنلاین', testimonial: 'نظر کارفرما', desktop: 'روی دسکتاپ',
     sample: 'تصاویر از اجرای واقعی نرم‌افزار گرفته شده‌اند، اما داده‌های داخل آن‌ها نمونه و ساختگی است تا اطلاعات کارفرما محفوظ بماند.',
     mobile: 'روی موبایل', onMobile: (c: string) => `${c} در موبایل`,
     soon: 'صفحه‌ی کامل این پروژه، با ورودی خودش و گالری تصاویر، به‌زودی اینجاست.',
-    madeBy: ['این پروژه را ', ' طراحی و اجرا کرده است.'], order: 'سفارش پروژه‌ی مشابه', next: 'پروژه‌ی بعدی:',
+    order: 'سفارش پروژه‌ی مشابه', next: 'پروژه‌ی بعدی:',
     close: 'بستن', prev: 'قبلی', nextImg: 'بعدی', skipIntro: 'رد کردن',
   },
   en: {
@@ -72,12 +72,12 @@ const UI = {
     foot: 'Built with care, for your business',
     back: (n: string) => `Work by ${n}`, live: 'View on the web', replay: 'Replay the opening',
     glance: 'At a glance', tech: 'Technical details', gallery: 'Gallery', stack: 'Stack', challenges: 'Challenges and solutions',
-    role: 'Role', roleV: 'Full-stack developer', roleNote: 'Solo, from scratch to deployment', duration: 'Time', status: 'Status',
-    ownProduct: 'My own product, no client', liveNow: 'Live', testimonial: 'From the client', desktop: 'On desktop',
+    role: 'Role', roleV: 'Full-stack developer', roleNote: 'From scratch to deployment', duration: 'Time', status: 'Status',
+    liveNow: 'Live', testimonial: 'From the client', desktop: 'On desktop',
     sample: 'These pictures are taken from the real, running software, but the data in them is made up to keep the client’s information private.',
     mobile: 'On mobile', onMobile: (c: string) => `${c} on mobile`,
     soon: 'This project’s full page, with its own opening and gallery, is coming soon.',
-    madeBy: ['Designed and built by ', '.'], order: 'Start a similar project', next: 'Next project:',
+    order: 'Start a similar project', next: 'Next project:',
     close: 'Close', prev: 'Previous', nextImg: 'Next', skipIntro: 'Skip',
   },
 };
@@ -93,13 +93,11 @@ export function content(lang: Lang) {
     pages[slug] = {
       ...pg,
       duration: en.duration,
-      milestone: en.milestone,
       glance: en.glance,
       facts: en.facts,
       stack: en.stack,
       challenges: en.challenges,
-      shots: pg.shots.map((s, i) => ({ ...s, cap: en.caps[i] ?? s.cap })),
-      mobile: pg.mobile.map((s, i) => ({ ...s, cap: en.mobileCaps[i] ?? s.cap })),
+      gallery: pg.gallery.map(([f, c], i) => [f, en.caps[i] ?? c]),
     };
   }
   const contacts = CONTACTS.map((c) => ({ ...c, ...CONTACTS_EN[c.key] }));
