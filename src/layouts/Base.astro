@@ -63,7 +63,8 @@ const canonical = new URL(Astro.url.pathname, SITE.url).href;
   <meta name="twitter:image" content={ogImage} />
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   <script is:inline define:vars={{ intro }}>
-    // Before first paint: saved theme, and whether the opening plays (once per visit).
+    // Before first paint: saved theme, and whether the opening plays: on every visit and reload,
+    // but not when coming back from another page of this site.
     try {
       const t = localStorage.getItem('theme');
       if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
@@ -71,7 +72,10 @@ const canonical = new URL(Astro.url.pathname, SITE.url).href;
     let mode = 'none';
     try {
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (intro && !reduce && !sessionStorage.getItem('intro')) { mode = 'full'; sessionStorage.setItem('intro', '1'); }
+      const nav = (performance.getEntriesByType('navigation')[0] || {}).type;
+      let inside = false;
+      try { inside = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+      if (intro && !reduce && (nav === 'reload' || (nav !== 'back_forward' && !inside))) mode = 'full';
     } catch (e) {}
     document.documentElement.dataset.intro = mode;
   </script>
